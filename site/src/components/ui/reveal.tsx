@@ -1,12 +1,8 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/cn";
 
-/**
- * Появление блока при прокрутке: сдвиг 16px и прозрачность, один раз.
- * При prefers-reduced-motion сдвиг отключает MotionConfig в корневом layout.
- */
 export function Reveal({
   children,
   className,
@@ -16,13 +12,15 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.div
-      className={cn(className)}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      className={cn("panel-reveal", className)}
+      initial={reduceMotion ? false : { opacity: 0.3, y: 28, rotateX: -22, rotateZ: -2, transformPerspective: 900 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0, rotateZ: 0 }}
       viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.55, delay, ease: [0.23, 1, 0.32, 1] }}
+      transition={{ duration: 0.72, delay, ease: [0.23, 1, 0.32, 1] }}
     >
       {children}
     </motion.div>

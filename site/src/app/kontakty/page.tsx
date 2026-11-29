@@ -70,6 +70,12 @@ export default function ContactsPage() {
                     {newTabHint}
                   </a>
                 </Row>
+                <Row icon={MessageCircle} label="WhatsApp">
+                  <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    Написать в WhatsApp
+                    {newTabHint}
+                  </a>
+                </Row>
                 <Row icon={MessageCircle} label="Связь">
                   <a
                     href={site.avitoHref}

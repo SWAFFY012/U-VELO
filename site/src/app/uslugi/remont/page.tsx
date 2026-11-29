@@ -37,7 +37,7 @@ export default function RepairPage() {
         lead="Чиним электровелосипеды любых марок. Сначала диагностика, потом называем цену — до начала работ."
       />
 
-      <section aria-label="Цены на ремонт">
+      <section aria-label="Ремонтные работы">
         <Container className="flex flex-col gap-12 pb-16 lg:gap-16 lg:pb-24">
           {repairGroups.map((group, index) => {
             const headingId = `remont-gruppa-${index + 1}`;

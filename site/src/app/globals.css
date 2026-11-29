@@ -293,10 +293,6 @@ html[data-preloader="seen"] .preloader {
   pointer-events: none;
 }
 
-.blinds[data-phase="cover"] {
-  pointer-events: auto;
-}
-
 .blinds > span {
   flex: 1;
   /* Ламели чуть перекрываются, чтобы между ними не было щелей. */
@@ -309,15 +305,15 @@ html[data-preloader="seen"] .preloader {
 
 .blinds[data-phase="cover"] > span {
   transform: scaleY(1);
-  transition: transform 0.42s cubic-bezier(0.76, 0, 0.24, 1);
-  transition-delay: calc(var(--i) * 28ms);
+  transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1);
+  transition-delay: calc(var(--i) * 20ms);
 }
 
 .blinds[data-phase="reveal"] > span {
   transform: scaleY(0);
   transform-origin: bottom;
-  transition: transform 0.42s cubic-bezier(0.76, 0, 0.24, 1);
-  transition-delay: calc(var(--i) * 28ms);
+  transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1);
+  transition-delay: calc(var(--i) * 20ms);
 }
 
 /* Lenis: плавная прокрутка */
@@ -643,4 +639,70 @@ input:focus-visible + .check-box {
 
 .location-map__marker {
   filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.25));
+}
+
+.service-intro h1::after {
+  content: "";
+  display: block;
+  width: clamp(3rem, 10vw, 8rem);
+  height: 2px;
+  margin-top: 1.2rem;
+  background: linear-gradient(90deg, var(--color-copper), var(--color-amber));
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .service-intro h1::after {
+    animation: service-line-in 650ms var(--ease-out-quint) both;
+  }
+
+  @keyframes service-line-in {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+.panel-reveal {
+  transform-origin: center bottom;
+}
+
+.panel-reveal:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.site-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-image: linear-gradient(115deg, rgb(255 238 214 / .24), transparent 70%);
+  box-shadow: inset 0 1px 0 rgb(255 240 225 / .35);
+}
+
+.site-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(112deg, transparent 28%, rgb(255 248 230 / .48) 50%, transparent 72%);
+  transform: translateX(-105%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-cta:is(:hover, :focus-visible)::after {
+    animation: cta-light 520ms ease-out;
+  }
+
+  @keyframes cta-light {
+    to { transform: translateX(105%); }
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

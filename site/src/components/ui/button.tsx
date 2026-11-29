@@ -10,7 +10,7 @@ const base =
   "active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-copper text-graphite-900 hover:bg-amber",
+  primary: "site-cta bg-copper text-graphite-900 hover:bg-amber",
   secondary:
     "border border-graphite-600 bg-transparent text-chalk hover:border-copper hover:text-amber",
   ghost: "text-chalk hover:text-amber",

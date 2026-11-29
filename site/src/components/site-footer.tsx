@@ -43,6 +43,10 @@ export function SiteFooter() {
               Telegram @U_Velo
               <span className="sr-only">, откроется в новой вкладке</span>
             </a>
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center text-chalk transition-colors duration-150 hover:text-amber">
+              WhatsApp
+              <span className="sr-only">, откроется в новой вкладке</span>
+            </a>
             {site.email ? (
             <a
               href={`mailto:${site.email}`}

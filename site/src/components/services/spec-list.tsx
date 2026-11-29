@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 /** Характеристики модели: список «название — значение» с тонкими разделителями. */
 export function SpecList({ bike, className }: { bike: Bike; className?: string }) {
   const rows = bikeSpecRows(bike);
+  if (!rows.length) return null;
 
   return (
     <dl className={cn("divide-y divide-graphite-700 border-y border-graphite-700", className)}>

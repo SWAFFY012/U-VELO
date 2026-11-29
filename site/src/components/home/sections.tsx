@@ -21,7 +21,7 @@ const advantages: { icon: LucideIcon; title: string; text: string }[] = [
     title: "Техническая поддержка",
     text: "Помогаем с техническими вопросами во время аренды.",
   },
-  { icon: HandCoins, title: "Выкуп на 26 недель", text: "Strong 350Z и Wenbox U7 без АКБ: 4 900 ₽ раз в неделю, затем велосипед ваш." },
+  { icon: HandCoins, title: "Выкуп на 26 недель", text: "Strong 350Z (U7 Pro) — от 4 900 ₽ в неделю. Wenbox U7 с одним аккумулятором — 7 400 ₽ в неделю, с двумя — 10 000 ₽ в неделю. Срок выкупа — 26 недель." },
   { icon: Wrench, title: "Проверка перед выдачей", text: "Выдаём подготовленную технику и проверяем электровелосипед перед каждой арендой." },
 ];
 
@@ -89,13 +89,13 @@ export function Models() {
                         </div>
                       ))}
                     </dl>
-                    <p className="nums font-display text-2xl font-semibold tracking-[-0.02em] text-amber lg:text-3xl">
+                    {(bike.rent.week !== null || bike.buyout) && <p className="nums font-display text-2xl font-semibold tracking-[-0.02em] text-amber lg:text-3xl">
                       {bike.rent.week !== null
                         ? `${formatPrice(bike.rent.week)} / 7 дней`
                         : bike.buyout
-                          ? `${formatPrice(bike.buyout.week)} / неделю выкупа`
-                          : "Условия по запросу"}
-                    </p>
+                          ? `${bike.additionalBuyouts?.length ? "от " : ""}${formatPrice(bike.buyout.week)} / неделю выкупа`
+                          : null}
+                    </p>}
                     <div>
                       <ButtonLink href={bike.buyout ? "/uslugi/pokupka" : bike.rent.offered ? "/uslugi/arenda" : "/kontakty"} variant="secondary" size="lg" className="w-full sm:w-auto">
                         {bike.buyout ? "Условия выкупа" : bike.rent.offered ? "Условия аренды" : "Уточнить условия"}
@@ -204,7 +204,9 @@ export function LeadBand() {
       <Container className="flex flex-col items-start gap-6">
         <h2 className="h2">Связаться с нами</h2>
         <p className="lead">Поможем выбрать электровелосипед и ответим на вопросы об аренде, выкупе и ремонте.</p>
-        <ButtonLink href="/kontakty" size="lg">Связаться с нами</ButtonLink>
+        <Reveal delay={0.07}>
+          <ButtonLink href="/kontakty" size="lg">Связаться с нами</ButtonLink>
+        </Reveal>
       </Container>
     </section>
   );

@@ -12,6 +12,7 @@ import { site } from "@/lib/site";
 import { LEAD_MODEL_EVENT } from "@/lib/lead-events";
 import { leadSchema, type LeadKind, type LeadResponse } from "@/lib/lead-schema";
 import { Button } from "./ui/button";
+import { reachGoal } from "@/lib/metrika";
 
 const copy: Record<LeadKind, { submit: string; done: string }> = {
   rent: { submit: "Отправить заявку на аренду", done: "Заявка на аренду отправлена" },
@@ -161,6 +162,7 @@ export function LeadForm({
       });
       const result = (await response.json().catch(() => null)) as LeadResponse | null;
       if (response.ok && result?.ok) {
+        reachGoal("lead_submit", { kind });
         setStatus("done");
         return;
       }

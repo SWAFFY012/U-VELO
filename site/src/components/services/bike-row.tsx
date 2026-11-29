@@ -17,7 +17,7 @@ function RentPrices({ rent }: { rent: Bike["rent"] }) {
     { label: "30 дней", price: rent.month },
   ].filter((item) => item.price !== null);
   if (!tariffs.length) {
-    return <p className="text-lg font-semibold text-amber">Стоимость аренды — по запросу</p>;
+    return null;
   }
   return (
     <dl className="grid grid-cols-2 gap-4">
@@ -34,7 +34,7 @@ function RentPrices({ rent }: { rent: Bike["rent"] }) {
 function BuyoutPrice({ bike }: { bike: Bike }) {
   const offer = bike.buyout;
   if (!offer) {
-    return <p className="text-lg font-semibold text-amber">Условия и стоимость выкупа — по запросу</p>;
+    return null;
   }
   return (
     <div className="flex flex-col gap-4">
@@ -48,11 +48,23 @@ function BuyoutPrice({ bike }: { bike: Bike }) {
           <dd className={cn(priceClass, "text-xl sm:text-2xl")}>{offer.weeks} недель</dd>
         </div>
       </dl>
-      <p className="text-sm font-semibold text-amber">Без аккумулятора</p>
+      <p className="text-sm font-semibold text-amber">{offer.batteryLabel ?? (offer.batteryIncluded ? "Аккумулятор входит в комплект" : "Без аккумулятора")}</p>
+      {offer.rangeKm && <p className="text-sm text-silver">Заявленный запас хода — до {offer.rangeKm} км.</p>}
       <p className="text-sm text-silver">Всего по графику: {formatPrice(offer.week * offer.weeks)}. Первый платёж — при заключении договора, далее раз в неделю.</p>
-      <ul className="list-disc space-y-1 pl-5 text-sm text-silver">
+      {offer.requirements.length > 0 && <ul className="list-disc space-y-1 pl-5 text-sm text-silver">
         {offer.requirements.map((item) => <li key={item}>{item}</li>)}
-      </ul>
+      </ul>}
+      {bike.additionalBuyouts?.map((additionalOffer) => (
+        <div key={additionalOffer.batteryLabel} className="space-y-3 border-t border-graphite-700 pt-4">
+          <h3 className="text-sm font-semibold text-amber">{additionalOffer.batteryLabel}</h3>
+          <p className={cn(priceClass, "text-xl sm:text-2xl")}>{formatPrice(additionalOffer.week)} в неделю</p>
+          <p className="text-sm text-silver">Заявленный запас хода — до {additionalOffer.rangeKm} км. Срок выкупа — {offer.weeks} недель.</p>
+          {additionalOffer.noDeposit && <p className="text-sm text-silver">Без залога. Первый платёж при заключении договора.</p>}
+          {additionalOffer.requirements && <ul className="list-disc space-y-1 pl-5 text-sm text-silver">
+            {additionalOffer.requirements.map((item) => <li key={item}>{item}</li>)}
+          </ul>}
+        </div>
+      ))}
     </div>
   );
 }
@@ -78,7 +90,6 @@ export function BikeRow({
       {bike.photos.length ? <BikeGallery photos={bike.photos} eager={eager} /> : (
         <div className="cut flex min-h-56 flex-col justify-end gap-3 border border-graphite-600 bg-graphite-800 p-8 lg:min-h-80">
           <span className="font-display text-3xl font-semibold text-chalk">{bike.name}</span>
-          <span className="text-silver">Комплектация без аккумулятора</span>
         </div>
       )}
 

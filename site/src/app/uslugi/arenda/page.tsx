@@ -10,7 +10,7 @@ import { formatPrice } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Аренда электровелосипедов",
-  description: `Wenbox U2 Pro с АКБ 60 В / 45 А·ч: 850 ₽ за день, ${formatPrice(minRentWeek)} за 7 дней, 18 000 ₽ за 30 дней. Санкт-Петербург, проспект Ветеранов, 202.`,
+  description: `Wenbox U2 и U2 Pro с АКБ 60 В / 45 А·ч: 850 ₽ за день, ${formatPrice(minRentWeek)} за 7 дней, 18 000 ₽ за 30 дней. Санкт-Петербург, проспект Ветеранов, 202.`,
   alternates: { canonical: "/uslugi/arenda" },
 };
 
@@ -20,7 +20,7 @@ export default function RentPage() {
       {/* Мягкий перенос в длинном слове: на узком экране заголовок делится по слогу, а не посреди слова. */}
       <ServiceIntro
         title={"Аренда электро­велосипедов"}
-        lead="Выберите Wenbox U2, Wenbox U2 Pro или Strong 350Z. Для U2 Pro с АКБ доступны тарифы на 1, 7 и 30 дней. Условия аренды остальных моделей уточним при обращении."
+        lead="Для Wenbox U2 и U2 Pro с АКБ 60 В / 45 А·ч доступны тарифы на 1, 7 и 30 дней."
       />
 
       <BikeCatalog mode="rent" label="Модели в аренду" />

@@ -15,7 +15,10 @@ export const site = {
   hours: "Ежедневно, 10:00–19:00",
   hoursShort: "10:00–19:00",
   telegram: "https://t.me/U_Velo",
-  whatsapp: "", // Не предоставлен
+  /** WhatsApp на основном номере — подтверждено заказчиком 23.11.2026. */
+  whatsapp: "https://wa.me/79815352202",
+  /** Счётчик Яндекс Метрики «Ю-Вело». */
+  metrikaId: 114630576,
 
 } as const;
 

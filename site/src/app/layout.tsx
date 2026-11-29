@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Onest, Unbounded } from "next/font/google";
 import { OrganizationJsonLd } from "@/components/pages/organization-json-ld";
+import { Metrika } from "@/components/metrika";
 import { MotionProvider } from "@/components/motion-provider";
 import { PageTransition } from "@/components/page-transition";
 import { Preloader, preloaderScript } from "@/components/preloader";
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteFooter />
         </MotionProvider>
         <OrganizationJsonLd />
+        <Metrika />
       </body>
     </html>
   );

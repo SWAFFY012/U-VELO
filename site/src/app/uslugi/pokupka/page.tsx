@@ -1,49 +1,81 @@
 import type { Metadata } from "next";
-import { BikeCatalog } from "@/components/services/bike-catalog";
-import { LeadBand } from "@/components/home/sections";
-import { ServiceIntro } from "@/components/services/service-intro";
+import Image from "next/image";
+import { BikeGallery } from "@/components/services/bike-gallery";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { buyoutBikes } from "@/data/bikes";
+import { formatPrice } from "@/lib/format";
+import styles from "./buyout.module.css";
 
 export const metadata: Metadata = {
   title: "Выкуп электровелосипедов",
-  description: "Strong 350Z и Wenbox U7 без АКБ: аренда с выкупом по 4 900 ₽ в неделю на 26 недель. Первый платёж при заключении договора, затем раз в неделю.",
+  description: "Аренда с выкупом электровелосипедов Strong 350Z и Wenbox U7 в Санкт-Петербурге. От 4 900 ₽ в неделю на 26 недель.",
   alternates: { canonical: "/uslugi/pokupka" },
 };
+
+const models = [...buyoutBikes].sort((a, b) => Number(Boolean(b.buyout)) - Number(Boolean(a.buyout)));
 
 export default function BuyPage() {
   return (
     <>
-      <ServiceIntro
-        title={"Выкуп электро­велосипедов"}
-        lead="Для выкупа доступны Wenbox U2 Pro, Strong 350Z и Wenbox U7. Для Strong 350Z и U7 без АКБ — 4 900 ₽ в неделю на 26 недель. Условия выкупа U2 Pro уточним при обращении."
-      />
-
-      <BikeCatalog mode="buy" label="Модели для выкупа" />
-
-      <section aria-labelledby="vykup-title">
-        <Container className="grid gap-8 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-16 lg:py-24">
-          <Reveal>
-            <SectionHeading id="vykup-title" title="Выкуп из аренды" />
-          </Reveal>
-          <Reveal delay={0.08} className="flex flex-col items-start gap-7 lg:pt-6">
-            <p className="max-w-[58ch] text-silver">
-              Первый платёж вносится при заключении договора, затем — один платёж в неделю.
-              После всех 26 платежей электровелосипед переходит в вашу собственность.
-              По графику это 127 400 ₽. Аккумулятор в эту комплектацию не входит.
-              Для Wenbox U7 требуется паспорт РФ с регистрацией в Санкт-Петербурге.
-              Полный список требований указан в карточке каждой модели.
-            </p>
-            <ButtonLink href="/uslugi/arenda" variant="secondary">
-              Посмотреть условия аренды
-            </ButtonLink>
-          </Reveal>
+      <section className={styles.hero} aria-labelledby="buyout-title">
+        <div className={styles.heroImage}>
+          <Image src="/photos/gs350-02.jpg" alt="" fill preload sizes="100vw" />
+        </div>
+        <Container className={styles.intro}>
+          <h1 id="buyout-title">Аренда с выкупом</h1>
+          <p>Электровелосипеды для курьеров</p>
+          <ButtonLink href="#buyout-models">Смотреть модели <span aria-hidden="true">↓</span></ButtonLink>
         </Container>
       </section>
 
-      <LeadBand />
+      <Container className="pb-16 lg:pb-24">
+        <div className={styles.schedule} aria-label="График выкупа">
+          <span>Первый платёж при оформлении</span>
+          <span>26 еженедельных платежей</span>
+          <span>Затем велосипед ваш</span>
+        </div>
+
+        <section id="buyout-models" className={styles.models} aria-label="Модели для выкупа">
+          {models.map((bike) => {
+            const offer = bike.buyout;
+            const packages = offer ? [
+              { week: offer.week, batteryLabel: offer.batteryLabel ?? "Без аккумулятора", rangeKm: offer.rangeKm, requirements: offer.requirements, noDeposit: false },
+              ...(bike.additionalBuyouts ?? []),
+            ] : [];
+            return (
+              <article key={bike.slug} className={styles.model} aria-labelledby={bike.slug}>
+                <BikeGallery className={styles.gallery} photos={bike.photos} />
+                <Reveal className={styles.offer} delay={0.08}>
+                  <h2 id={bike.slug} className="h3">{bike.name}</h2>
+                  {offer ? (
+                    <ul className={styles.packages}>
+                      {packages.map((item) => (
+                        <li key={item.batteryLabel}>
+                          <details>
+                            <summary>
+                              <span>{item.batteryLabel}</span>
+                              <strong>{formatPrice(item.week)} <small>/ нед.</small></strong>
+                            </summary>
+                            <div className={styles.terms}>
+                              <p>{formatPrice(item.week * offer.weeks)} за {offer.weeks} недель</p>
+                              {item.rangeKm && <p>Заявленный запас хода до {item.rangeKm} км</p>}
+                              {item.noDeposit && <p>Без залога</p>}
+                              {!!item.requirements?.length && <ul>{item.requirements.map((text) => <li key={text}>{text}</li>)}</ul>}
+                            </div>
+                          </details>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : <p className="text-silver">Тариф и комплектация по запросу</p>}
+                  <ButtonLink href="/kontakty" variant="secondary">Уточнить наличие</ButtonLink>
+                </Reveal>
+              </article>
+            );
+          })}
+        </section>
+      </Container>
     </>
   );
 }

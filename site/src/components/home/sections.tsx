@@ -91,7 +91,7 @@ export function Models() {
                     </dl>
                     {(bike.rent.week !== null || bike.buyout) && <p className="nums font-display text-2xl font-semibold tracking-[-0.02em] text-amber lg:text-3xl">
                       {bike.rent.week !== null
-                        ? `${formatPrice(bike.rent.week)} / 7 дней`
+                        ? `${bike.rent.weeklyPackages ? "от " : ""}${formatPrice(bike.rent.week)} / 7 дней`
                         : bike.buyout
                           ? `${bike.additionalBuyouts?.length ? "от " : ""}${formatPrice(bike.buyout.week)} / неделю выкупа`
                           : null}

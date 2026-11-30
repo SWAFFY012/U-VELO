@@ -11,7 +11,10 @@ const priceClass = "nums font-display font-semibold tracking-[-0.02em] whitespac
 const labelClass = "text-[0.9375rem] text-ash";
 
 function RentPrices({ rent }: { rent: Bike["rent"] }) {
-  const tariffs = [
+  const tariffs = rent.weeklyPackages?.map(({ batteryLabel, week }) => ({
+    label: batteryLabel,
+    price: week,
+  })) ?? [
     { label: "1 день", price: rent.day },
     { label: "7 дней", price: rent.week },
     { label: "30 дней", price: rent.month },
@@ -20,11 +23,11 @@ function RentPrices({ rent }: { rent: Bike["rent"] }) {
     return null;
   }
   return (
-    <dl className="grid grid-cols-2 gap-4">
+    <dl className={cn("grid gap-4", !rent.weeklyPackages && "grid-cols-2")}>
       {tariffs.map((item) => (
         <div key={item.label} className="flex min-w-0 flex-col gap-1">
           <dt className={labelClass}>{item.label}</dt>
-          <dd className={cn(priceClass, "text-xl sm:text-2xl")}>{formatPrice(item.price!)}</dd>
+          <dd className={cn(priceClass, "text-xl sm:text-2xl")}>{formatPrice(item.price!)}{rent.weeklyPackages && <span className="text-sm"> / нед.</span>}</dd>
         </div>
       ))}
     </dl>
@@ -58,7 +61,7 @@ function BuyoutPrice({ bike }: { bike: Bike }) {
         <div key={additionalOffer.batteryLabel} className="space-y-3 border-t border-graphite-700 pt-4">
           <h3 className="text-sm font-semibold text-amber">{additionalOffer.batteryLabel}</h3>
           <p className={cn(priceClass, "text-xl sm:text-2xl")}>{formatPrice(additionalOffer.week)} в неделю</p>
-          <p className="text-sm text-silver">Заявленный запас хода — до {additionalOffer.rangeKm} км. Срок выкупа — {offer.weeks} недель.</p>
+          <p className="text-sm text-silver">{additionalOffer.rangeKm && <>Заявленный запас хода — до {additionalOffer.rangeKm} км. </>}Срок выкупа — {offer.weeks} недель.</p>
           {additionalOffer.noDeposit && <p className="text-sm text-silver">Без залога. Первый платёж при заключении договора.</p>}
           {additionalOffer.requirements && <ul className="list-disc space-y-1 pl-5 text-sm text-silver">
             {additionalOffer.requirements.map((item) => <li key={item}>{item}</li>)}

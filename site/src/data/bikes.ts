@@ -28,9 +28,9 @@ export interface Bike {
   };
   batteryNote?: string;
   specNote?: string;
-  rent: { offered: boolean; day: number | null; week: number | null; month: number | null; deposit: number | null };
+  rent: { offered: boolean; day: number | null; week: number | null; month: number | null; deposit: number | null; weeklyPackages?: { week: number; batteryLabel: string }[] };
   buyout?: { week: number; weeks: number; batteryIncluded: boolean; batteryLabel?: string; rangeKm?: number; requirements: string[] };
-  additionalBuyouts?: { week: number; batteryLabel: string; rangeKm: number; noDeposit?: boolean; requirements?: string[] }[];
+  additionalBuyouts?: { week: number; batteryLabel: string; rangeKm?: number; noDeposit?: boolean; requirements?: string[] }[];
   photos: BikePhoto[];
 }
 
@@ -41,6 +41,10 @@ const photo = (file: string, alt: string, caption?: string): BikePhoto => ({
   height: 960,
   caption,
 });
+
+const strongBase = { week: 4900, batteryLabel: "Без аккумулятора" };
+const strongWithOneBattery = { week: 6700, batteryLabel: "С одним аккумулятором" };
+const strongWithTwoBatteries = { week: 7400, batteryLabel: "С двумя аккумуляторами" };
 
 export const bikes: Bike[] = [
   {
@@ -100,11 +104,11 @@ export const bikes: Bike[] = [
     specs: { rangeKm: 110, batteryAh: null, voltage: null, maxSpeedKmh: 80, motorW: 2000, loadKg: null },
     batteryNote: "Без АКБ",
     specNote: "Запас хода 90–110 км и скорость до 60–80 км/ч заявлены продавцом. Дальность зависит от комплектации.",
-    rent: { offered: true, day: null, week: null, month: null, deposit: null },
-    buyout: { week: 4900, weeks: 26, batteryIncluded: false, requirements: ["Паспорт РФ и гражданство Российской Федерации", "Отсутствие исполнительных производств и задолженностей у ФССП", "Отсутствие в чёрных списках продавца"] },
+    rent: { offered: true, day: null, week: strongBase.week, month: null, deposit: null, weeklyPackages: [strongBase, strongWithOneBattery, strongWithTwoBatteries] },
+    buyout: { ...strongBase, weeks: 26, batteryIncluded: false, requirements: ["Паспорт РФ и гражданство Российской Федерации", "Отсутствие исполнительных производств и задолженностей у ФССП", "Отсутствие в чёрных списках продавца"] },
     additionalBuyouts: [
-      { week: 6700, batteryLabel: "АКБ 60 В / 45 А·ч", rangeKm: 90, noDeposit: true },
-      { week: 7400, batteryLabel: "АКБ 60 В / 55 А·ч", rangeKm: 110 },
+      { ...strongWithOneBattery, rangeKm: 90, noDeposit: true },
+      strongWithTwoBatteries,
     ],
     photos: [
       photo("gs350-01", "Strong 350Z, вид спереди", "Strong 350Z"),

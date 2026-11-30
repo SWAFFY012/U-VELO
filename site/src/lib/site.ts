@@ -9,7 +9,7 @@ export const site = {
   phone: "+7 (981) 535-22-02",
   phoneHref: "tel:+79815352202",
   avitoHref: "https://www.avito.ru/brands/20350e59e7474f3df92fa051a43b2e9c",
-  email: "", // Не предоставлена
+  email: "U-Velo@yandex.ru",
   address: "Санкт-Петербург, проспект Ветеранов, 202",
   mapsHref: "https://yandex.ru/maps/2/saint-petersburg/house/prospekt_veteranov_202/Z0kYdwdnTEwDQFtjfXRyd35gZw==/?ll=30.107619%2C59.836016&z=20.36",
   hours: "Ежедневно, 10:00–19:00",

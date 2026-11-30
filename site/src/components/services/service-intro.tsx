@@ -1,11 +1,33 @@
+import Image from "next/image";
+import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
+import styles from "./service-intro.module.css";
 
-/** Первый блок страницы услуги: единственный h1 и вводный абзац. */
-export function ServiceIntro({ title, lead }: { title: string; lead?: string }) {
+export function ServiceIntro({
+  id,
+  title,
+  lead,
+  image,
+  action,
+}: {
+  id: string;
+  title: string;
+  lead?: string;
+  image: string;
+  action: { href: string; label: string };
+}) {
   return (
-    <Container className="service-intro pt-8 pb-10 lg:pt-12 lg:pb-14">
-      <SectionHeading as="h1" title={title} lead={lead} />
-    </Container>
+    <section className={styles.hero} aria-labelledby={id}>
+      <div className={styles.heroImage}>
+        <Image src={image} alt="" fill preload sizes="100vw" />
+      </div>
+      <Container className={styles.intro}>
+        <h1 id={id}>{title}</h1>
+        {lead && <p>{lead}</p>}
+        <ButtonLink href={action.href}>
+          {action.label} <span aria-hidden="true">↓</span>
+        </ButtonLink>
+      </Container>
+    </section>
   );
 }

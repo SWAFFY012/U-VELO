@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { LeadBand } from "@/components/home/sections";
 import { RepairTable } from "@/components/services/repair-table";
 import { ServiceIntro } from "@/components/services/service-intro";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { repairGroups } from "@/data/repair";
+import { repairGroups, repairMinimum } from "@/data/repair";
+import { ButtonLink } from "@/components/ui/button";
+import { formatPrice } from "@/lib/format";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Ремонт и обслуживание электровелосипедов",
-  description: "Ремонт электровелосипедов: электрика, ходовая, тормоза. Стоимость и срок согласуем после диагностики до начала работ.",
+  description: "Ремонт электровелосипедов и электромопедов в Санкт-Петербурге. Диагностика от 500 ₽. Прайс на электрику, тормоза, колёса и подвеску.",
   alternates: { canonical: "/uslugi/remont" },
 };
 
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
 const steps = [
   {
     title: "Привозите электровелосипед",
-    text: "Свяжитесь с нами, договоримся о времени. Берём электровелосипеды любых марок.",
+    text: "Напишите модель и опишите неисправность. Если есть фотографии, приложите их для предварительной оценки.",
   },
   {
     title: "Диагностика и цена",
@@ -33,12 +35,22 @@ export default function RepairPage() {
   return (
     <>
       <ServiceIntro
-        title={"Ремонт и обслуживание электро­велосипедов"}
-        lead="Чиним электровелосипеды любых марок. Сначала диагностика, потом называем цену — до начала работ."
+        id="repair-title"
+        title="Ремонт электро­велосипедов"
+        lead="Диагностика и ремонт электровелосипедов и электромопедов"
+        image="/photos/r5-06.jpg"
+        action={{ href: "#repair-work", label: "Смотреть цены" }}
       />
 
-      <section aria-label="Ремонтные работы">
+      <section id="repair-work" aria-label="Ремонтные работы" className="pt-8 lg:pt-12">
         <Container className="flex flex-col gap-12 pb-16 lg:gap-16 lg:pb-24">
+          <div className="space-y-4">
+            <SectionHeading as="h2" title="Цены на ремонт" />
+            <p className="text-silver">
+              Минимальная стоимость работ — <strong className="text-chalk">{formatPrice(repairMinimum)}</strong>.
+              Стоимость и срок согласуем после диагностики, до начала работ.
+            </p>
+          </div>
           {repairGroups.map((group, index) => {
             const headingId = `remont-gruppa-${index + 1}`;
             const block = (
@@ -57,9 +69,7 @@ export default function RepairPage() {
               <Reveal key={group.title}>{block}</Reveal>
             );
           })}
-          <p className="max-w-[62ch] text-[0.9375rem] text-ash">
-            Стоимость и срок согласуем после диагностики, до начала работ.
-          </p>
+
         </Container>
       </section>
 
@@ -89,7 +99,17 @@ export default function RepairPage() {
         </Container>
       </section>
 
-      <LeadBand />
+      <section aria-labelledby="repair-shop-title">
+        <Container className="flex flex-col items-start gap-5 pb-16 lg:pb-24">
+          <SectionHeading id="repair-shop-title" title="Мастерская «Ю-Вело»" />
+          <p className="text-silver">{site.address}. Пн–сб, {site.hoursShort}.</p>
+          <p className="max-w-[65ch] text-silver">
+            Обслуживаем Wenbox, Liming, Long, Truck, Mingto, Minako, Kugoo и технику других марок,
+            включая премиум-класс. Работаем по договору с частными клиентами, компаниями и ИП.
+          </p>
+          <ButtonLink href={site.telegram}>Написать в Telegram</ButtonLink>
+        </Container>
+      </section>
     </>
   );
 }

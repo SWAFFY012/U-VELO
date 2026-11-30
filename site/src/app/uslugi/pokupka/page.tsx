@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ServiceIntro } from "@/components/services/service-intro";
 import { BikeGallery } from "@/components/services/bike-gallery";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -19,16 +19,13 @@ const models = [...buyoutBikes].sort((a, b) => Number(Boolean(b.buyout)) - Numbe
 export default function BuyPage() {
   return (
     <>
-      <section className={styles.hero} aria-labelledby="buyout-title">
-        <div className={styles.heroImage}>
-          <Image src="/photos/gs350-02.jpg" alt="" fill preload sizes="100vw" />
-        </div>
-        <Container className={styles.intro}>
-          <h1 id="buyout-title">Аренда с выкупом</h1>
-          <p>Электровелосипеды для курьеров</p>
-          <ButtonLink href="#buyout-models">Смотреть модели <span aria-hidden="true">↓</span></ButtonLink>
-        </Container>
-      </section>
+      <ServiceIntro
+        id="buyout-title"
+        title="Аренда с выкупом"
+        lead="Электровелосипеды для курьеров"
+        image="/photos/gs350-02.jpg"
+        action={{ href: "#buyout-models", label: "Смотреть модели" }}
+      />
 
       <Container className="pb-16 lg:pb-24">
         <div className={styles.schedule} aria-label="График выкупа">

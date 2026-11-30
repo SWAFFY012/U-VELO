@@ -13,13 +13,16 @@ export const metadata: Metadata = {
 export default function RentPage() {
   return (
     <div className="pb-16 lg:pb-24">
-      {/* Мягкий перенос в длинном слове: на узком экране заголовок делится по слогу, а не посреди слова. */}
       <ServiceIntro
-        title={"Аренда электро­велосипедов"}
+        id="rent-title"
+        title="Аренда электро­велосипедов"
+        image="/photos/u2pro-02.jpg"
+        action={{ href: "#rent-models", label: "Смотреть модели" }}
       />
 
-      <BikeCatalog mode="rent" label="Модели в аренду" />
-
+      <div id="rent-models" className="pt-8 lg:pt-12">
+        <BikeCatalog mode="rent" label="Модели в аренду" />
+      </div>
     </div>
   );
 }

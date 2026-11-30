@@ -28,7 +28,7 @@ export const locations = [
     label: "Проспект Ветеранов, 202",
     address: "Санкт-Петербург, проспект Ветеранов, 202",
     coords: [59.836016, 30.107619] as const,
-    mapsHref: "https://yandex.ru/maps/2/saint-petersburg/house/prospekt_veteranov_202/Z0kYdwdnTEwDQFtjfXRyd35gZw==/?ll=30.107619%2C59.836016&z=20.36",
+    mapsHref: "https://yandex.ru/maps/org/yu_velo/89587318089/",
   },
   {
     label: "Маршала Казакова, 29к2",

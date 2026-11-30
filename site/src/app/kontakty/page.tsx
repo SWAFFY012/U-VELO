@@ -34,6 +34,8 @@ function Row({
   );
 }
 
+const [veteranov, kazakova] = locations;
+
 const newTabHint = <span className="sr-only">, откроется в новой вкладке</span>;
 
 export default function ContactsPage() {
@@ -96,7 +98,21 @@ export default function ContactsPage() {
 
             </address>
 
-            <LocationMap />
+            <div className="grid min-w-0 gap-8">
+              <section aria-labelledby="map-veteranov">
+                <h2 id="map-veteranov" className="mb-3 text-lg font-semibold text-chalk">{veteranov.address}</h2>
+                <iframe
+                  title={`Яндекс Карты — ${veteranov.address}`}
+                  src="https://yandex.ru/map-widget/v1/?mode=search&oid=89587318089&ol=biz"
+                  loading="lazy"
+                  className="block aspect-square w-full rounded-[24px] border border-graphite-700 bg-graphite-800 sm:aspect-[4/3]"
+                />
+              </section>
+              <section aria-labelledby="map-kazakova">
+                <h2 id="map-kazakova" className="mb-3 text-lg font-semibold text-chalk">{kazakova.address}</h2>
+                <LocationMap location={kazakova} />
+              </section>
+            </div>
           </div>
         </Container>
       </section>

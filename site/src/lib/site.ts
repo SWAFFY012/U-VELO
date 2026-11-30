@@ -22,6 +22,22 @@ export const site = {
 
 } as const;
 
+/** Все точки выдачи Ю-Вело для карты на странице «Контакты». */
+export const locations = [
+  {
+    label: "Проспект Ветеранов, 202",
+    address: "Санкт-Петербург, проспект Ветеранов, 202",
+    coords: [59.836016, 30.107619] as const,
+    mapsHref: "https://yandex.ru/maps/2/saint-petersburg/house/prospekt_veteranov_202/Z0kYdwdnTEwDQFtjfXRyd35gZw==/?ll=30.107619%2C59.836016&z=20.36",
+  },
+  {
+    label: "Маршала Казакова, 29к2",
+    address: "Санкт-Петербург, улица Маршала Казакова, 29к2",
+    coords: [59.861538, 30.212822] as const,
+    mapsHref: "https://yandex.ru/maps/2/saint-petersburg/house/ulitsa_marshala_kazakova_29k2/Z0kYdAZiQUcFQFtjfXR3cHlgbQ==/?ll=30.212822%2C59.861538",
+  },
+] as const;
+
 export const nav = [
   { href: "/uslugi/arenda", label: "Аренда" },
   { href: "/uslugi/pokupka", label: "Выкуп" },

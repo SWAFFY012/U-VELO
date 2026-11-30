@@ -3,7 +3,7 @@ import { Clock, Mail, MapPin, MessageCircle, Phone, Send, type LucideIcon } from
 import { LocationMap } from "@/components/pages/yandex-map";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { site } from "@/lib/site";
+import { site, locations } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Контакты",
@@ -51,12 +51,16 @@ export default function ContactsPage() {
           <div className="mt-12 grid items-start gap-10 lg:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
             <address className="not-italic">
               <dl className="divide-y divide-graphite-700 border-y border-graphite-700">
-                <Row icon={MapPin} label="Адрес">
-                  {site.address}
-                  <a href={site.mapsHref} target="_blank" rel="noopener noreferrer" className={`${linkClass} mt-2 text-sm`}>
-                    Открыть в Яндекс Картах
-                    {newTabHint}
-                  </a>
+                <Row icon={MapPin} label="Адреса точек выдачи">
+                  {locations.map((loc, i) => (
+                    <div key={i} className={i > 0 ? "mt-3" : ""}>
+                      {loc.address}
+                      <a href={loc.mapsHref} target="_blank" rel="noopener noreferrer" className={`${linkClass} mt-1 text-sm`}>
+                        Открыть в Яндекс Картах
+                        {newTabHint}
+                      </a>
+                    </div>
+                  ))}
                 </Row>
                 <Row icon={Clock} label="График работы">
                   <span className="nums">{site.hours}</span>

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Map as LeafletMap } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { cn } from "@/lib/cn";
-import { site } from "@/lib/site";
+import { site, locations } from "@/lib/site";
 
 export function LocationMap({ className }: { className?: string }) {
   const container = useRef<HTMLDivElement>(null);
@@ -19,8 +19,7 @@ export function LocationMap({ className }: { className?: string }) {
       const L = await import("leaflet");
       if (disposed || !container.current) return;
 
-      const position: [number, number] = [59.836016, 30.107619];
-      map = L.map(container.current, { scrollWheelZoom: false }).setView(position, 17);
+      map = L.map(container.current, { scrollWheelZoom: false });
       map.attributionControl.setPrefix(false);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
@@ -34,9 +33,19 @@ export function LocationMap({ className }: { className?: string }) {
         iconAnchor: [22, 54],
         popupAnchor: [0, -48],
       });
-      const popup = document.createElement("div");
-      popup.textContent = `${site.name} — ${site.address}`;
-      L.marker(position, { icon, title: site.name, alt: site.address }).addTo(map).bindPopup(popup);
+
+      const bounds = L.latLngBounds([]);
+
+      for (const loc of locations) {
+        const position: [number, number] = [loc.coords[0], loc.coords[1]];
+        const popup = document.createElement("div");
+        popup.innerHTML = `<strong>${site.name}</strong><br/>${loc.address}<br/><a href="${loc.mapsHref}" target="_blank" rel="noopener noreferrer" style="color:#3b82f6">Открыть в Яндекс Картах</a>`;
+        L.marker(position, { icon, title: site.name, alt: loc.address }).addTo(map).bindPopup(popup);
+        bounds.extend(position);
+      }
+
+      map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+
       map.zoomControl.getContainer()?.querySelector(".leaflet-control-zoom-in")?.setAttribute("aria-label", "Приблизить карту");
       map.zoomControl.getContainer()?.querySelector(".leaflet-control-zoom-out")?.setAttribute("aria-label", "Отдалить карту");
 
@@ -57,7 +66,7 @@ export function LocationMap({ className }: { className?: string }) {
 
   return (
     <div className={cn("location-map relative isolate z-0 aspect-square overflow-hidden rounded-[24px] border border-graphite-700 bg-graphite-800 sm:aspect-[4/3]", className)}>
-      <div ref={container} aria-label={`Карта — ${site.address}`} className="absolute inset-0" />
+      <div ref={container} aria-label={`Карта — точки выдачи ${site.name}`} className="absolute inset-0" />
       {failed && (
         <a href={site.mapsHref} target="_blank" rel="noopener noreferrer" className="absolute inset-0 z-[1000] grid place-items-center bg-graphite-800 p-6 text-chalk underline">
           Открыть адрес в Яндекс Картах

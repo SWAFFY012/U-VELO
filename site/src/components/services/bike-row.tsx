@@ -97,11 +97,15 @@ export function BikeRow({
         <h2 id={headingId} className="h2">
           {bike.name}
         </h2>
-        <p className="mt-3 text-[0.9375rem] text-ash">{bike.color}</p>
-        <p className="mt-4 max-w-[46ch] text-silver">{bike.summary}</p>
+        {mode === "buy" && (
+          <>
+            <p className="mt-3 text-[0.9375rem] text-ash">{bike.color}</p>
+            <p className="mt-4 max-w-[46ch] text-silver">{bike.summary}</p>
 
-        <SpecList bike={bike} className="mt-7" />
-        {bike.specNote ? <p className="mt-3 text-sm text-ash">{bike.specNote}</p> : null}
+            <SpecList bike={bike} className="mt-7" />
+            {bike.specNote ? <p className="mt-3 text-sm text-ash">{bike.specNote}</p> : null}
+          </>
+        )}
 
         <div className="mt-8 flex flex-col gap-7 lg:mt-auto lg:pt-8">
           {mode === "rent" ? <RentPrices rent={bike.rent} /> : <BuyoutPrice bike={bike} />}

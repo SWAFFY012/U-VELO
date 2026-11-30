@@ -29,7 +29,6 @@ export interface Bike {
   batteryNote?: string;
   specNote?: string;
   rent: { offered: boolean; day: number | null; week: number | null; month: number | null; deposit: number | null };
-  buyoutOffered?: boolean;
   buyout?: { week: number; weeks: number; batteryIncluded: boolean; batteryLabel?: string; rangeKm?: number; requirements: string[] };
   additionalBuyouts?: { week: number; batteryLabel: string; rangeKm: number; noDeposit?: boolean; requirements?: string[] }[];
   photos: BikePhoto[];
@@ -68,10 +67,17 @@ export const bikes: Bike[] = [
     name: "Wenbox U2 Pro",
     summary: "Широкое сиденье со спинкой и мягкая подвеска: удобно весь день в седле.",
     color: "Зелёный с оранжевым",
-    specs: { rangeKm: 80, batteryAh: 45, voltage: 60, maxSpeedKmh: 60, motorW: null, loadKg: null },
-    specNote: "Модель 2026 года. Один аккумулятор 60 В / 45 А·ч, вес 75 кг.",
+    specs: { rangeKm: null, batteryAh: 45, voltage: 60, maxSpeedKmh: 60, motorW: null, loadKg: null },
+    specNote: "Модель 2026 года.",
     rent: { offered: true, day: 850, week: 4900, month: 18000, deposit: null },
-    buyoutOffered: true,
+    buyout: {
+      week: 8050,
+      weeks: 26,
+      batteryIncluded: true,
+      batteryLabel: "2 × 60 В / 45 А·ч",
+      rangeKm: 160,
+      requirements: [],
+    },
     photos: [
       photo("u2pro-01", "Wenbox U2 Pro, вид спереди", "Wenbox U2 Pro"),
       photo("u2pro-02", "Wenbox U2 Pro на дорожке, вид спереди"),
@@ -140,17 +146,9 @@ export const bikeBySlug = (slug: string) => bikes.find((b) => b.slug === slug);
 
 /** Только подтверждённые тарифы, без подстановки цен выкупа в аренду. */
 export const minRentWeek = Math.min(...bikes.flatMap((b) => b.rent.offered && b.rent.week !== null ? [b.rent.week] : []));
-// Отсутствие подтверждённой цены не означает отсутствие модели в каталоге.
-export const buyoutBikes = bikes.filter((b) => b.buyoutOffered || b.buyout);
+export const buyoutBikes = bikes.filter((b) => b.buyout);
+// Для аренды показываем и модели, тариф которых пока не опубликован.
 export const rentBikes = bikes.filter((b) => b.rent.offered);
-
-export const rentTerms = [
-  { title: "Оформление", text: "Работаем официально по договору. Комплектацию, срок и условия согласуем до выдачи." },
-  { title: "Стоимость", text: "Wenbox U2 и U2 Pro с АКБ 60 В / 45 А·ч: 850 ₽ за 1 день, 4 900 ₽ за 7 дней, 18 000 ₽ за 30 дней." },
-  { title: "Поддержка", text: "Помогаем с техническими вопросами во время аренды. Перед каждой выдачей проверяем электровелосипед." },
-  { title: "Выдача", text: "Санкт-Петербург, проспект Ветеранов, 202. При наличии техники выдача возможна в день обращения. Время визита согласуйте заранее." },
-  { title: "Аренда с выкупом", text: "Strong 350Z (U7 Pro) — от 4 900 ₽ в неделю. Wenbox U7 с одним аккумулятором — 7 400 ₽ в неделю, с двумя — 10 000 ₽ в неделю. Срок выкупа — 26 недель. Первый платёж — при заключении договора, затем один платёж в неделю. Требования к документам зависят от модели." },
-];
 
 /** Не превращает отсутствующие данные в характеристики с нулевыми значениями. */
 export function bikeSpecRows(bike: Bike) {

@@ -10,7 +10,7 @@ import styles from "./buyout.module.css";
 
 export const metadata: Metadata = {
   title: "Выкуп электровелосипедов",
-  description: "Аренда с выкупом электровелосипедов Strong 350Z и Wenbox U7 в Санкт-Петербурге. От 4 900 ₽ в неделю на 26 недель.",
+  description: "Аренда с выкупом электровелосипедов Wenbox U2 Pro, Strong 350Z и Wenbox U7 в Санкт-Петербурге. Wenbox U2 Pro с двумя аккумуляторами — 8 050 ₽ в неделю. От 4 900 ₽ в неделю на 26 недель.",
   alternates: { canonical: "/uslugi/pokupka" },
 };
 

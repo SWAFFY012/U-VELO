@@ -8,9 +8,12 @@ test("каталог аренды сохраняет все три модели,
   assert.equal(minRentWeek, 4900);
 });
 
-test("каталог выкупа содержит три модели без выдуманного тарифа U2 Pro", () => {
+test("каталог выкупа содержит подтверждённый тариф U2 Pro с двумя АКБ", () => {
   assert.deepEqual(buyoutBikes.map((bike) => bike.name), ["Wenbox U2 Pro", "Strong 350Z (U7 Pro)", "Wenbox U7"]);
-  assert.equal(buyoutBikes.find((bike) => bike.slug === "wenbox-u2-pro")?.buyout, undefined);
+  const offer = buyoutBikes.find((bike) => bike.slug === "wenbox-u2-pro")?.buyout;
+  assert.equal(offer?.week, 8050);
+  assert.equal(offer?.weeks, 26);
+  assert.equal(offer?.batteryLabel, "2 × 60 В / 45 А·ч");
   assert.equal(buyoutBikes.find((bike) => bike.slug === "wenbox-u7")?.buyout?.week, 7400);
 });
 

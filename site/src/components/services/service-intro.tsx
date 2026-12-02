@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -12,7 +13,7 @@ export function ServiceIntro({
   action,
 }: {
   id: string;
-  title: string;
+  title: ReactNode;
   lead?: string;
   image: string;
   mobileImage: string;

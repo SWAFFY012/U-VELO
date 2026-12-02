@@ -15,7 +15,7 @@ export default function RentPage() {
     <div className="pb-16 lg:pb-24">
       <ServiceIntro
         id="rent-title"
-        title="Аренда электро­велосипедов"
+        title={<>Аренда<br />электровелосипедов</>}
         image="/photos/hero/fleet.webp"
         mobileImage="/photos/hero/fleet-mobile.webp"
         action={{ href: "#rent-models", label: "Смотреть модели" }}

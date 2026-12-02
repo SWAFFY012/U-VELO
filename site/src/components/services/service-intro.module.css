@@ -32,6 +32,15 @@
   text-wrap: balance;
 }
 
+.intro:has(> :global(#rent-title)) {
+  padding-block-end: calc(clamp(2rem, 5vw, 4rem) + 2rem);
+}
+
+.intro > :global(#rent-title) {
+  font-size: min(7.4vw, 6.85rem);
+  white-space: nowrap;
+}
+
 .intro p { color: var(--color-chalk); }
 
 @media (max-width: 640px) {

@@ -42,7 +42,7 @@ const newTabHint = <span className="sr-only">, откроется в новой 
 export default function ContactsPage() {
   return (
     <>
-      <section aria-labelledby="contacts-title" className="slats">
+      <section aria-labelledby="contacts-title" className="contacts-slats">
         <Container className="pt-32 pb-16 lg:pt-40 lg:pb-24">
           <SectionHeading
             as="h1"

@@ -13,7 +13,12 @@ export default function HomePage() {
   return (
     <>
       <Hero
-        lead={`Аренда электровелосипедов от ${formatPrice(minRentWeek)} в неделю, выкуп и ремонт. Работаем официально по\u00a0договору.`}
+        lead={
+          <>
+            Аренда<br />
+            {`электровелосипедов от ${formatPrice(minRentWeek)} в неделю, выкуп и ремонт. Работаем официально по\u00a0договору.`}
+          </>
+        }
         photo={photo}
         stats={[
           { value: `от ${formatPrice(minRentWeek)}`, label: "за неделю аренды" },

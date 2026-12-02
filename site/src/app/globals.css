@@ -137,7 +137,6 @@
 
 /* Заставка использует фон и логотип самой шапки. */
 .site-header {
-  --header-row-height: 5.5rem;
   --header-max-width: 1320px;
   --header-padding: 1.25rem;
   --header-logo-width: 10rem;
@@ -192,6 +191,7 @@
 .preloader__dims, .preloader__sketch, .preloader__grid { opacity: 0; }
 
 :root {
+  --header-row-height: 5.5rem;
   --intro-handoff-duration: .9s;
   --intro-duration: calc(var(--intro-handoff-delay) + var(--intro-handoff-duration));
 }
@@ -402,7 +402,7 @@ input:focus-visible + .check-box {
     box-sizing: border-box;
     height: 100svh;
     min-height: 500px;
-    padding-top: 100px;
+    padding-top: var(--header-row-height);
     padding-bottom: max(12px, env(safe-area-inset-bottom));
   }
 
@@ -435,12 +435,6 @@ input:focus-visible + .check-box {
     inset: auto 0 0;
     margin-top: 0;
     padding: 20px;
-  }
-
-  .hero-title.h1 {
-    font-size: clamp(1.5rem, 6.3vw, 2.5rem);
-    line-height: 1.1;
-    text-shadow: 0 2px 20px rgb(0 0 0 / 0.3);
   }
 
   .hero-stats-line {
@@ -681,7 +675,9 @@ input:focus-visible + .check-box {
 }
 
 .hero-title.h1 {
-  font-size: clamp(2.25rem, 6.2vw, 6rem);
+  color: #ffad65;
+  font-size: clamp(2.5rem, 6.8vw, 6.5rem);
+  text-shadow: 0 2px 20px rgb(0 0 0 / .55);
   font-weight: 700;
   line-height: 1.14;
   letter-spacing: -0.035em;
@@ -690,6 +686,7 @@ input:focus-visible + .check-box {
 
 .hero-lead {
   color: #fff1e6;
+  font-size: clamp(1.25rem, 1.05rem + .65vw, 1.5rem);
   font-weight: 400;
 }
 
@@ -706,8 +703,8 @@ input:focus-visible + .check-box {
 
 @media (max-width: 1023px) {
   .home-hero { min-height: 620px; }
-  .hero-title.h1 { font-size: clamp(1.35rem, 6vw, 3.8rem); }
-  .hero-copy .hero-lead { font-size: clamp(.88rem, 3.6vw, 1.1rem); line-height: 1.3; }
+  .hero-title.h1 { font-size: clamp(2.1rem, 9vw, 4.25rem); line-height: 1.1; }
+  .hero-copy .hero-lead { font-size: clamp(1rem, 4.25vw, 1.25rem); line-height: 1.3; }
   .hero-copy > div { gap: .6rem; }
   .hero-photo > div::after {
     background: linear-gradient(180deg, transparent 15%, rgb(0 0 0 / .35) 45%, rgb(0 0 0 / .88));
@@ -1013,5 +1010,4 @@ body { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
 @media (max-width: 640px) {
   .home-hero { height: auto; min-height: 0; grid-template-rows: auto auto; }
   .home-hero .hero-main { aspect-ratio: 4 / 5; }
-  .hero-title.h1 { font-size: clamp(1.9rem, 8vw, 3rem); }
 }

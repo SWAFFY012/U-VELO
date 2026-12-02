@@ -12,7 +12,7 @@ import { faq } from "@/data/faq";
 import { galleryPhotos, galleryVideos } from "@/data/gallery";
 import { formatPrice } from "@/lib/format";
 
-const sectionClass = "py-20 lg:py-28";
+const sectionClass = "py-8 lg:py-14";
 
 const advantages: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Clock, title: "Быстрое оформление", text: "Оформляем выкуп напрямую по договору — около 10 минут." },
@@ -51,7 +51,7 @@ export function Advantages() {
 
 export function Models() {
   return (
-    <section aria-labelledby="models-title" className="pt-20 lg:pt-28">
+    <section aria-labelledby="models-title" className="pt-8 lg:pt-14">
       <Container>
         <SectionHeading id="models-title" title="Модели в парке" />
         <div className="flex flex-col">
@@ -177,7 +177,7 @@ export function Faq() {
     })),
   };
   return (
-    <section aria-labelledby="faq-title" className="pt-20 pb-6 lg:pt-28 lg:pb-10">
+    <section aria-labelledby="faq-title" className="pt-8 pb-6 lg:pt-14 lg:pb-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

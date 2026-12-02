@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { PRELOADER_EXIT_S } from "@/components/preloader";
 import { Container } from "@/components/ui/container";
 import { LedLine } from "@/components/ui/led-line";
@@ -20,7 +20,7 @@ export function Hero({
   stats,
   photo,
 }: {
-  lead: string;
+  lead: ReactNode;
   stats: HeroStat[];
   photo: { src: string; mobileSrc: string; alt: string; width: number; height: number };
 }) {
@@ -98,7 +98,7 @@ export function Hero({
         </Container>
       </div>
 
-      <Container className="hero-stats pb-16 lg:pb-24">
+      <Container className="hero-stats pb-5 lg:pb-10">
         <motion.div
           className="hero-stats-line origin-left"
           initial={still ? false : { scaleX: 0 }}

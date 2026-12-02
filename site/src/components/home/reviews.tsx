@@ -59,7 +59,7 @@ const reviews = [
 
 export function Reviews() {
   return (
-    <section id="otzyvy" aria-labelledby="reviews-title" className="reviews-section py-14 lg:py-20">
+    <section id="otzyvy" aria-labelledby="reviews-title" className="reviews-section py-8 lg:py-14">
       <Container className="text-center">
         <h2 className="h2" id="reviews-title">Отзывы</h2>
       </Container>

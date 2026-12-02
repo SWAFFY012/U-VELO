@@ -13,7 +13,7 @@ const accessories = [
 
 export function RentalOffers() {
   return (
-    <section aria-labelledby="equipment-title" className="py-16 lg:py-24">
+    <section aria-labelledby="equipment-title" className="py-8 lg:py-14">
       <Container>
         <h2 className="h2" id="equipment-title">Аксессуары бесплатно с арендой</h2>
         <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

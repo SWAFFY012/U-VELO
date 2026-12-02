@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { useState } from "react";
-import { ButtonLink } from "@/components/ui/button";
+import { PRELOADER_EXIT_S } from "@/components/preloader";
 import { Container } from "@/components/ui/container";
 import { LedLine } from "@/components/ui/led-line";
 
@@ -22,40 +22,42 @@ export function Hero({
 }: {
   lead: string;
   stats: HeroStat[];
-  photo: { src: string; alt: string; width: number; height: number };
+  photo: { src: string; mobileSrc: string; alt: string; width: number; height: number };
 }) {
   // Одинаковая разметка на сервере и в браузере; reduced-motion учитывает MotionConfig в layout.
   const still = false;
-  // При первом заходе ждём, пока уйдёт загрузочный экран (см. preloader.tsx).
+  // Содержимое первого экрана проявляется, когда шторка начинает подниматься.
   const [base] = useState(() =>
-    // Экран идёт только сразу после загрузки страницы; при возврате на главную ждать нечего.
-    typeof document !== "undefined" &&
-    document.documentElement.dataset.preloader !== "seen" &&
-    performance.now() < 3500
-      ? 2.95
+    typeof window !== "undefined" &&
+    !("skipIntro" in document.documentElement.dataset) &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? Math.max(0, PRELOADER_EXIT_S - performance.now() / 1000)
       : 0,
   );
 
   return (
     <section aria-labelledby="home-title" className="home-hero overflow-hidden">
       <div className="hero-main relative pt-24 pb-14 sm:pt-28 lg:pt-40 lg:pb-24">
-        <div className="hero-photo px-5 sm:px-8 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%] lg:px-0">
+        <div className="hero-photo absolute inset-0">
           <motion.div
             initial={still ? false : { scale: 1.04 }}
             animate={{ scale: 1 }}
             transition={{ duration: 0.9, delay: base + 0.15, ease }}
-            className="cut relative aspect-[4/3] overflow-hidden bg-graphite-800 lg:aspect-auto lg:h-full lg:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]"
+            className="relative h-full overflow-hidden bg-graphite-900"
           >
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              width={photo.width}
-              height={photo.height}
-              sizes="(min-width: 1024px) 56vw, 100vw"
-              loading="eager"
-              fetchPriority="high"
-              className="size-full object-cover object-center"
-            />
+            <picture className="block size-full">
+              <source media="(max-width: 640px)" srcSet={photo.mobileSrc} />
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                sizes="(min-width: 1024px) 100vw"
+                loading="eager"
+                fetchPriority="high"
+                className="size-full object-cover object-center"
+              />
+            </picture>
             <div
               aria-hidden="true"
               className="absolute inset-0 hidden bg-gradient-to-r from-graphite-900 via-graphite-900/30 to-transparent lg:block"
@@ -72,16 +74,16 @@ export function Hero({
         </div>
 
         <Container className="hero-copy relative mt-8 lg:mt-0">
-          <div className="flex flex-col gap-6 lg:w-[54%] lg:pr-6 lg:py-8">
-            <div className="overflow-hidden pb-2">
+          <div className="flex flex-col gap-6 lg:py-12">
+            <div>
               <motion.h1
                 id="home-title"
-                className="hero-title h1 lg:text-[clamp(2.25rem,3.7vw,3.25rem)]"
+                className="hero-title h1"
                 initial={still ? false : { y: "105%" }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.8, delay: base, ease }}
               >
-                {"Электро\u00ADвелосипед на неделю, на месяц или насовсем"}
+                На смену — на электротяге
               </motion.h1>
             </div>
             <motion.p
@@ -92,19 +94,6 @@ export function Hero({
             >
               {lead}
             </motion.p>
-            <motion.div
-              className="hero-desktop-actions flex flex-col gap-3 sm:flex-row"
-              initial={still ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: base + 0.45, ease }}
-            >
-              <ButtonLink href="/uslugi/arenda" size="lg">
-                Арендовать
-              </ButtonLink>
-              <ButtonLink href="/kontakty" variant="secondary" size="lg">
-                Связаться с нами
-              </ButtonLink>
-            </motion.div>
           </div>
         </Container>
       </div>
@@ -137,14 +126,6 @@ export function Hero({
             </div>
           ))}
         </dl>
-      </Container>
-      <Container className="hero-mobile-actions grid grid-cols-2 gap-2 lg:hidden">
-        <ButtonLink href="/kontakty" className="min-h-11 px-2 text-sm">
-          Арендовать
-        </ButtonLink>
-        <ButtonLink href="/kontakty" variant="secondary" className="min-h-11 px-2 text-sm">
-          Связаться с нами
-        </ButtonLink>
       </Container>
     </section>
   );

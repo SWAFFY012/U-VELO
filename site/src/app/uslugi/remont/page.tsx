@@ -10,7 +10,7 @@ import { formatPrice } from "@/lib/format";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Ремонт и обслуживание электровелосипедов",
+  title: "Мастерская электровелосипедов",
   description: "Ремонт электровелосипедов и электромопедов в Санкт-Петербурге. Диагностика от 500 ₽. Прайс на электрику, тормоза, колёса и подвеску.",
   alternates: { canonical: "/uslugi/remont" },
 };
@@ -33,12 +33,13 @@ const steps = [
 
 export default function RepairPage() {
   return (
-    <>
+    <div className="pt-24 lg:pt-28">
       <ServiceIntro
         id="repair-title"
-        title="Ремонт электро­велосипедов"
+        title="Мастерская"
         lead="Диагностика и ремонт электровелосипедов и электромопедов"
-        image="/photos/r5-06.jpg"
+        image="/photos/hero/workshop.webp"
+        mobileImage="/photos/hero/workshop-mobile.webp"
         action={{ href: "#repair-work", label: "Смотреть цены" }}
       />
 
@@ -110,6 +111,6 @@ export default function RepairPage() {
           <ButtonLink href={site.telegram}>Написать в Telegram</ButtonLink>
         </Container>
       </section>
-    </>
+    </div>
   );
 }

@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { nav, site } from "@/lib/site";
+import { locations, nav, site } from "@/lib/site";
 import { Container } from "./ui/container";
 import { Logo } from "./ui/logo";
 
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-graphite-700 bg-graphite-950">
-      <Container className="grid gap-12 py-14 md:grid-cols-[1.3fr_1fr_1fr] lg:py-16">
+      <Container className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.1fr_.8fr_1fr_1.3fr] lg:py-16">
         <div className="flex flex-col gap-5">
           <Link href="/" aria-label={`${site.name} — на главную`} className="self-start">
             <Logo className="w-48" />
@@ -15,7 +15,7 @@ export function SiteFooter() {
         </div>
 
         <nav aria-label="Разделы сайта">
-          <h2 className="mb-4 text-sm font-medium text-ash">Разделы</h2>
+          <h2 className="mb-4 font-bold text-chalk">Разделы</h2>
           <ul className="flex flex-col">
             {nav.map((item) => (
               <li key={item.href}>
@@ -31,7 +31,7 @@ export function SiteFooter() {
         </nav>
 
         <div>
-          <h2 className="mb-4 text-sm font-medium text-ash">Контакты</h2>
+          <h2 className="mb-4 font-bold text-chalk">Контакты</h2>
           <address className="flex flex-col not-italic">
             <a
               href={site.phoneHref}
@@ -55,9 +55,21 @@ export function SiteFooter() {
               {site.email}
             </a>
             ) : null}
-            <span className="mt-2 text-silver">{site.address}</span>
-            <span className="mt-1 text-silver">{site.hours}</span>
           </address>
+        </div>
+        <div>
+          <h2 className="mb-4 font-bold text-chalk">Точки выдачи</h2>
+          <p className="text-sm text-silver">Санкт-Петербург</p>
+          <ul className="my-2">
+            {locations.map(({ label, mapsHref }) => (
+              <li key={label}>
+                <a href={mapsHref} className="flex min-h-11 items-center text-chalk underline decoration-graphite-600 underline-offset-4 hover:text-amber">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-silver">{site.hours}</p>
         </div>
       </Container>
 

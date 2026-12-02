@@ -6,6 +6,7 @@ import { Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { nav, site } from "@/lib/site";
+import { PreloaderSketch } from "./preloader";
 import { ButtonLink } from "./ui/button";
 import { LedLine } from "./ui/led-line";
 import { Logo } from "./ui/logo";
@@ -13,15 +14,35 @@ import { scrollToTop } from "./smooth-scroll";
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
+  const [hiddenPath, setHiddenPath] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const scrollPosition = () => Math.max(0, Math.min(
+      window.scrollY,
+      document.documentElement.scrollHeight - window.innerHeight,
+    ));
+    let previous = scrollPosition();
+    let distanceDown = 0;
+
+    function onScroll() {
+      const current = scrollPosition();
+      const delta = current - previous;
+      previous = current;
+
+      if (current < 16 || delta < 0) {
+        distanceDown = 0;
+        setHiddenPath(null);
+      } else if (delta > 0) {
+        distanceDown += delta;
+        if (distanceDown >= 10) setHiddenPath(pathname);
+      }
+    }
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -38,17 +59,19 @@ export function SiteHeader() {
 
   const close = () => setOpen(false);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const solid = scrolled || open;
 
   return (
     <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-200",
-        solid ? "bg-graphite-900" : "bg-transparent",
-      )}
+      data-hidden={hiddenPath === pathname && !open}
+      data-menu-open={open}
+      className="site-header fixed inset-x-0 top-0 z-50"
     >
-      <div className="mx-auto flex h-[5.5rem] w-full max-w-[1320px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
-        <Link href="/" aria-label={`${site.name} — на главную`} className="shrink-0"
+      <div className="site-header__surface" aria-hidden="true">
+        <div className="preloader__grid" />
+        <LedLine full className="absolute inset-x-0 bottom-0" />
+      </div>
+      <div className="site-header__row mx-auto flex w-full items-center justify-between gap-6">
+        <Link href="/" aria-label={`${site.name} — на главную`} className="site-header__brand shrink-0"
           onClick={(e) => {
             close();
             if (pathname === "/") {
@@ -57,7 +80,10 @@ export function SiteHeader() {
             }
           }}
         >
-          <Logo eager />
+          <span className="site-header__logo">
+            <PreloaderSketch />
+            <Logo eager decorative className="size-full" />
+          </span>
         </Link>
 
         <nav aria-label="Основное меню" className="hidden flex-1 px-6 xl:block 2xl:px-12">
@@ -107,15 +133,10 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <LedLine
-        full
-        className={cn("transition-opacity duration-200", solid ? "opacity-100" : "opacity-0")}
-      />
-
       {open ? (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 top-[calc(5.5rem+1px)] bottom-0 overflow-y-auto bg-graphite-900 xl:hidden"
+          className="site-header__menu fixed inset-x-0 bottom-0 overflow-y-auto xl:hidden"
         >
           <nav aria-label="Мобильное меню" className="px-5 pt-4 pb-10 sm:px-8">
             <ul className="divide-y divide-graphite-700 border-b border-graphite-700">

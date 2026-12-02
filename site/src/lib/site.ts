@@ -41,7 +41,7 @@ export const locations = [
 export const nav = [
   { href: "/uslugi/arenda", label: "Аренда" },
   { href: "/uslugi/pokupka", label: "Выкуп" },
-  { href: "/uslugi/remont", label: "Ремонт" },
+  { href: "/uslugi/remont", label: "Мастерская" },
   { href: "/o-kompanii", label: "О компании" },
   { href: "/kontakty", label: "Контакты" },
 ] as const;

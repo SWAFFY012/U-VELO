@@ -1,18 +1,21 @@
+"use client";
+
 import Link from "next/link";
+import { setFillOrigin } from "./origin-fill";
 import { cn } from "@/lib/cn";
 
 type Variant = "primary" | "secondary" | "ghost";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-[6px] font-semibold whitespace-nowrap select-none " +
+  "inline-flex items-center justify-center gap-2 rounded-xl font-semibold whitespace-nowrap select-none " +
   "transition-[background-color,border-color,color,transform] duration-150 ease-out " +
   "active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55";
 
 const variants: Record<Variant, string> = {
-  primary: "site-cta bg-copper text-graphite-900 hover:bg-amber",
+  primary: "origin-fill origin-fill-primary bg-copper text-graphite-900",
   secondary:
-    "border border-graphite-600 bg-transparent text-chalk hover:border-copper hover:text-amber",
+    "origin-fill border border-graphite-600 bg-transparent text-chalk hover:border-copper",
   ghost: "text-chalk hover:text-amber",
 };
 
@@ -35,9 +38,10 @@ export function Button({
   size,
   className,
   type = "button",
+  onPointerEnter,
   ...props
 }: Common & React.ComponentProps<"button">) {
-  return <button type={type} className={buttonClass(variant, size, className)} {...props} />;
+  return <button type={type} className={buttonClass(variant, size, className)} onPointerEnter={(event) => { setFillOrigin(event); onPointerEnter?.(event); }} {...props} />;
 }
 
 export function ButtonLink({
@@ -45,12 +49,13 @@ export function ButtonLink({
   size,
   className,
   href,
+  onPointerEnter,
   ...props
 }: Common & Omit<React.ComponentProps<"a">, "href"> & { href: string }) {
   const cls = buttonClass(variant, size, className);
   const external = /^(https?:|tel:|mailto:)/.test(href);
   if (external) {
-    return <a href={href} className={cls} {...props} />;
+    return <a href={href} className={cls} onPointerEnter={(event) => { setFillOrigin(event); onPointerEnter?.(event); }} {...props} />;
   }
-  return <Link href={href} className={cls} {...props} />;
+  return <Link href={href} className={cls} onPointerEnter={(event) => { setFillOrigin(event); onPointerEnter?.(event); }} {...props} />;
 }

@@ -1,26 +1,22 @@
+import { QuickActions } from "@/components/quick-actions";
+import type { CSSProperties } from "react";
+import { PRELOADER_EXIT_S, preloaderStartupScript } from "@/components/preloader";
 import type { Metadata, Viewport } from "next";
-import { Onest, Unbounded } from "next/font/google";
+import localFont from "next/font/local";
 import { OrganizationJsonLd } from "@/components/pages/organization-json-ld";
 import { Metrika } from "@/components/metrika";
 import { MotionProvider } from "@/components/motion-provider";
 import { PageTransition } from "@/components/page-transition";
-import { Preloader, preloaderScript } from "@/components/preloader";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const onest = Onest({
-  variable: "--font-onest",
-  subsets: ["cyrillic", "latin"],
-  display: "swap",
-});
-
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
-  subsets: ["cyrillic", "latin"],
-  weight: ["500", "600", "700"],
+const nunito = localFont({
+  variable: "--font-nunito",
+  src: "./fonts/nunito-variable.ttf",
+  weight: "200 1000",
   display: "swap",
 });
 
@@ -41,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1a1a1a",
+  themeColor: "#382a24",
   colorScheme: "dark",
 };
 
@@ -50,11 +46,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="ru"
       suppressHydrationWarning
-      className={`${onest.variable} ${unbounded.variable} h-full antialiased`}
+      style={{ "--intro-handoff-delay": `${PRELOADER_EXIT_S}s` } as CSSProperties}
+      className={`${nunito.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <script dangerouslySetInnerHTML={{ __html: preloaderScript }} />
-        <Preloader />
+        <script dangerouslySetInnerHTML={{ __html: preloaderStartupScript }} />
         <PageTransition />
         <SmoothScroll />
         <a
@@ -65,10 +61,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <MotionProvider>
           <SiteHeader />
-          <main id="main" className="flex flex-1 flex-col">
+          <main id="main" className="flex flex-1 flex-col overflow-x-clip">
             {children}
           </main>
           <SiteFooter />
+          <QuickActions />
         </MotionProvider>
         <OrganizationJsonLd />
         <Metrika />

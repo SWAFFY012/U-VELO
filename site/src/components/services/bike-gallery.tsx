@@ -31,14 +31,13 @@ export function BikeGallery({
 
   return (
     <div className={cn("flex min-w-0 flex-col gap-2 sm:gap-3", className)}>
-      {/* Срез лежит на внутренней обёртке, а не на кнопке: иначе clip-path обрежет рамку фокуса. */}
       <button
         type="button"
         onClick={openFirst}
         aria-label={`Открыть фото на весь экран: ${main.alt}`}
         className="group block w-full rounded-[4px]"
       >
-        <span className="cut relative block aspect-[4/3] overflow-hidden rounded-[4px] bg-graphite-800 lg:[--cut:44px]">
+        <span className="relative block aspect-[4/3] overflow-hidden rounded-[4px] bg-graphite-800">
           <Image
             src={main.src}
             alt={main.alt}

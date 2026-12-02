@@ -2,11 +2,11 @@ import Image from "next/image";
 import { Clock, HandCoins, ShieldCheck, Wrench, type LucideIcon } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
+import { LedLine } from "@/components/ui/led-line";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { MarqueeGallery } from "@/components/ui/marquee-gallery";
 import { Accordion } from "@/components/ui/accordion";
-import { Stagger, StaggerItem } from "@/components/ui/stagger";
 import { bikes, bikeSpecRows } from "@/data/bikes";
 import { faq } from "@/data/faq";
 import { galleryPhotos, galleryVideos } from "@/data/gallery";
@@ -30,22 +30,20 @@ export function Advantages() {
     <section aria-labelledby="advantages-title" className={sectionClass}>
       <Container>
         <SectionHeading id="advantages-title" title="Почему берут у нас" />
-        <Stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-5">
-          {advantages.map(({ icon: Icon, title, text }) => (
-            <StaggerItem
-              key={title}
-              className="cut group flex min-h-[17rem] flex-col justify-between gap-10 border border-graphite-700 bg-graphite-800 p-7 transition-colors duration-200 hover:border-graphite-600 lg:min-h-[21rem] lg:p-8"
-            >
-              <span className="flex size-14 items-center justify-center rounded-full bg-copper text-graphite-900 transition-transform duration-300 group-hover:scale-110">
-                <Icon aria-hidden="true" strokeWidth={1.75} className="size-7" />
+        <ul className="feature-stack mt-10">
+          {advantages.map(({ icon: Icon, title, text }, i) => (
+            <li key={title} className="feature-card">
+              <span className="feature-mark" aria-hidden="true">
+                <Icon className="feature-icon" />
+                <span className="stack-number">{String(i + 1).padStart(2, "0")}</span>
               </span>
-              <div className="flex flex-col gap-3">
-                <h3 className="font-display text-xl leading-tight font-semibold tracking-[-0.02em] lg:text-2xl">{title}</h3>
-                <p className="text-silver">{text}</p>
+              <div>
+                <h3 className="feature-title">{title}</h3>
+                <p>{text}</p>
               </div>
-            </StaggerItem>
+            </li>
           ))}
-        </Stagger>
+        </ul>
       </Container>
     </section>
   );
@@ -62,8 +60,8 @@ export function Models() {
             const specs = bikeSpecRows(bike).slice(0, 3);
             return (
               <Reveal key={bike.slug}>
-                <article className="grid min-h-svh content-center items-center gap-7 border-b border-graphite-700 py-24 lg:grid-cols-2 lg:gap-16">
-                  <div className={"cut overflow-hidden bg-graphite-800 " + (i % 2 === 1 ? "lg:order-2" : "")}>
+                <article className="grid grid-cols-1 items-center gap-7 border-b border-graphite-700 py-8 lg:grid-cols-2 lg:gap-16 lg:py-14">
+                  <div className={"rounded-xl overflow-hidden bg-graphite-800 " + (i % 2 === 1 ? "lg:order-2" : "")}>
                     <Image
                       src={photo.src}
                       alt={photo.alt}
@@ -124,16 +122,14 @@ export function Steps() {
     <section aria-labelledby="steps-title" className={sectionClass}>
       <Container>
         <SectionHeading id="steps-title" title="Как взять в аренду" />
-        <Stagger as="ol" className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+        <ol className="steps-stack mt-10">
           {steps.map((text, i) => (
-            <StaggerItem key={text} className="flex flex-col gap-4 pt-6">
-              <span aria-hidden="true" className="nums font-display text-6xl leading-none font-bold text-copper">
-                {i + 1}
-              </span>
-              <p className="text-lg text-chalk">{text}</p>
-            </StaggerItem>
+            <li key={text}>
+              <span aria-hidden="true" className="stack-number">{String(i + 1).padStart(2, "0")}</span>
+              <p>{text}</p>
+            </li>
           ))}
-        </Stagger>
+        </ol>
       </Container>
     </section>
   );
@@ -181,7 +177,7 @@ export function Faq() {
     })),
   };
   return (
-    <section aria-labelledby="faq-title" className={sectionClass}>
+    <section aria-labelledby="faq-title" className="pt-20 pb-6 lg:pt-28 lg:pb-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
@@ -200,12 +196,15 @@ export function Faq() {
 
 export function LeadBand() {
   return (
-    <section className="py-20 lg:py-28">
+    <section aria-labelledby="lead-band-title" className="pt-6 pb-16 lg:pt-8 lg:pb-24">
       <Container className="flex flex-col items-start gap-6">
-        <h2 className="h2">Связаться с нами</h2>
+        <LedLine />
+        <h2 id="lead-band-title" className="lead-band-title">Связаться с нами</h2>
         <p className="lead">Поможем выбрать электровелосипед и ответим на вопросы об аренде, выкупе и ремонте.</p>
         <Reveal delay={0.07}>
-          <ButtonLink href="/kontakty" size="lg">Связаться с нами</ButtonLink>
+          <ButtonLink href="/kontakty" size="lg">
+            Готов газовать <span aria-hidden="true">💨</span>
+          </ButtonLink>
         </Reveal>
       </Container>
     </section>

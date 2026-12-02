@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin, MessageCircle, Phone, Send, type LucideIcon } from "lucide-react";
+import { YandexBusinessMap } from "@/components/pages/yandex-business-map";
 import { LocationMap } from "@/components/pages/yandex-map";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -101,12 +102,7 @@ export default function ContactsPage() {
             <div className="grid min-w-0 gap-8">
               <section aria-labelledby="map-veteranov">
                 <h2 id="map-veteranov" className="mb-3 text-lg font-semibold text-chalk">{veteranov.address}</h2>
-                <iframe
-                  title={`Яндекс Карты — ${veteranov.address}`}
-                  src="https://yandex.ru/map-widget/v1/?mode=search&oid=89587318089&ol=biz"
-                  loading="lazy"
-                  className="block aspect-square w-full rounded-[24px] border border-graphite-700 bg-graphite-800 sm:aspect-[4/3]"
-                />
+                <YandexBusinessMap location={veteranov} />
               </section>
               <section aria-labelledby="map-kazakova">
                 <h2 id="map-kazakova" className="mb-3 text-lg font-semibold text-chalk">{kazakova.address}</h2>

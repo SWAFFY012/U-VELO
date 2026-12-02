@@ -16,7 +16,8 @@ export default function RentPage() {
       <ServiceIntro
         id="rent-title"
         title="Аренда электро­велосипедов"
-        image="/photos/u2pro-02.jpg"
+        image="/photos/hero/fleet.webp"
+        mobileImage="/photos/hero/fleet-mobile.webp"
         action={{ href: "#rent-models", label: "Смотреть модели" }}
       />
 

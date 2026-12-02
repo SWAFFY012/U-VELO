@@ -8,18 +8,23 @@ export function ServiceIntro({
   title,
   lead,
   image,
+  mobileImage,
   action,
 }: {
   id: string;
   title: string;
   lead?: string;
   image: string;
+  mobileImage: string;
   action: { href: string; label: string };
 }) {
   return (
     <section className={styles.hero} aria-labelledby={id}>
       <div className={styles.heroImage}>
-        <Image src={image} alt="" fill preload sizes="100vw" />
+        <picture>
+          <source media="(max-width: 640px)" srcSet={mobileImage} />
+          <Image src={image} alt="" fill fetchPriority="high" sizes="100vw" />
+        </picture>
       </div>
       <Container className={styles.intro}>
         <h1 id={id}>{title}</h1>

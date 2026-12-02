@@ -23,7 +23,8 @@ export default function BuyPage() {
         id="buyout-title"
         title="Аренда с выкупом"
         lead="Электровелосипеды для курьеров"
-        image="/photos/gs350-02.jpg"
+        image="/photos/hero/buyout-transaction.webp"
+        mobileImage="/photos/hero/buy-mobile.webp"
         action={{ href: "#buyout-models", label: "Смотреть модели" }}
       />
 

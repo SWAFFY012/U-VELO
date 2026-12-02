@@ -20,6 +20,7 @@
 }
 
 .intro {
+  container-type: inline-size;
   display: grid;
   justify-items: start;
   gap: 1rem;
@@ -27,7 +28,7 @@
 }
 
 .intro h1 {
-  font: 330 clamp(3.1rem, 7vw, 6.85rem)/1.05 var(--font-sans);
+  font: 330 min(clamp(3.1rem, 7vw, 6.85rem), 9.9cqi)/1.05 var(--font-sans);
   letter-spacing: .01em;
   text-wrap: balance;
 }
@@ -37,7 +38,6 @@
 }
 
 .intro > :global(#rent-title) {
-  font-size: min(7.4vw, 6.85rem);
   white-space: nowrap;
 }
 
@@ -46,7 +46,7 @@
 @media (max-width: 640px) {
   .hero { min-height: max(21rem, 125vw); }
   .heroImage img { object-position: center 52%; }
-  .intro h1 { font-size: clamp(2.15rem, 8.9vw, 3.4rem); overflow-wrap: anywhere; }
+  .intro h1 { font-size: min(clamp(2.15rem, 8.9vw, 3.4rem), 9.9cqi); overflow-wrap: anywhere; }
   .hero::after { background: linear-gradient(0deg, var(--color-graphite-900), rgb(17 16 15 / .75) 25%, rgb(17 16 15 / .17) 57%, transparent 76%); }
 }
 

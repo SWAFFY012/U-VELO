@@ -699,6 +699,8 @@ input:focus-visible + .check-box {
 
 @media (min-width: 1024px) {
   .hero-main { min-height: min(48rem, 80svh); display: grid; align-items: end; }
+  .hero-photo { inset-block-start: var(--header-row-height); }
+  .hero-photo img { object-position: center top; }
   .hero-photo::after {
     content: "";
     position: absolute;

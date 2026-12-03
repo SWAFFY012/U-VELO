@@ -37,7 +37,7 @@ export function RentalOffers() {
         <aside className="promo-panel mt-9 grid items-center gap-5 rounded-3xl p-6 text-graphite-950 sm:grid-cols-[auto_1fr] sm:p-9 lg:grid-cols-[auto_1fr_auto]">
           <Gift aria-hidden="true" className="size-12 sm:size-16" strokeWidth={1.4} />
           <div>
-            <h3 className="text-2xl font-extrabold sm:text-4xl">Приведи друга и получи 2 000 ₽</h3>
+            <h3 className="text-2xl font-extrabold sm:text-4xl">Приведи друга и получи 2 200 ₽</h3>
             <p className="mt-1">Подробности акции расскажем в чате.</p>
           </div>
           <ContactCard offer />

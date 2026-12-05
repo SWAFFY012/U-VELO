@@ -84,6 +84,12 @@ export function SiteFooter() {
           >
             Политика обработки персональных данных
           </Link>
+          <a
+            href="https://alllex.vercel.app/"
+            className="flex min-h-11 items-center underline decoration-graphite-600 underline-offset-4 transition-colors duration-150 hover:text-chalk focus-visible:text-chalk"
+          >
+            Разработчик сайта
+          </a>
         </Container>
       </div>
     </footer>

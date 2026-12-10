@@ -33,8 +33,8 @@ export const locations = [
   {
     label: "Маршала Казакова, 29к2",
     address: "Санкт-Петербург, улица Маршала Казакова, 29к2",
-    coords: [59.861538, 30.212822] as const,
-    mapsHref: "https://yandex.ru/maps/2/saint-petersburg/house/ulitsa_marshala_kazakova_29k2/Z0kYdAZiQUcFQFtjfXR3cHlgbQ==/?ll=30.212822%2C59.861538",
+    coords: [59.861377, 30.212865] as const,
+    mapsHref: "https://yandex.ru/maps/org/yu_velo/61955576004/",
   },
 ] as const;
 

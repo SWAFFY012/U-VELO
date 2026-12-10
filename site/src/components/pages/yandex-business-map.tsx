@@ -19,7 +19,7 @@ type YandexApi = {
 const apiUrl = "https://api-maps.yandex.ru/2.1/?lang=ru_RU&apikey=" +
   process.env.NEXT_PUBLIC_YANDEX_MAPS_KEY;
 
-export function YandexBusinessMap({ location }: { location: (typeof locations)[0] }) {
+export function YandexBusinessMap({ location }: { location: (typeof locations)[number] }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<YandexMap>(null);
 
@@ -43,14 +43,26 @@ export function YandexBusinessMap({ location }: { location: (typeof locations)[0
     });
   }
 
+  if (!process.env.NEXT_PUBLIC_YANDEX_MAPS_KEY) {
+    const organizationId = new URL(location.mapsHref).pathname.split("/").filter(Boolean).at(-1);
+    return (
+      <iframe
+        src={`https://yandex.ru/map-widget/v1/?mode=search&ol=biz&oid=${organizationId}&z=17&scroll=false`}
+        title={`Яндекс Карты — ${location.address}`}
+        className="block h-[clamp(16rem,32vw,23rem)] w-full rounded-3xl border border-graphite-700"
+        allowFullScreen
+      />
+    );
+  }
+
   return (
-    <div className="relative isolate aspect-square overflow-hidden rounded-[24px] border border-graphite-700 bg-graphite-800 sm:aspect-[4/3]">
+    <div className="relative isolate h-[clamp(16rem,32vw,23rem)] overflow-hidden rounded-3xl border border-graphite-700 bg-graphite-800">
       <a href={location.mapsHref} className="absolute inset-0 grid place-items-center p-6 text-chalk underline">
         Открыть карточку в Яндекс Картах
       </a>
       <div ref={container} aria-label={`Яндекс Карты — ${location.address}`} className="pointer-events-none absolute inset-0 [&>*]:pointer-events-auto" />
       {process.env.NEXT_PUBLIC_YANDEX_MAPS_KEY && (
-        <Script src={apiUrl} onReady={initializeMap} />
+        <Script src={apiUrl} onLoad={initializeMap} onReady={initializeMap} />
       )}
     </div>
   );

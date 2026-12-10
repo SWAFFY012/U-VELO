@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Clock, Mail, MapPin, MessageCircle, Phone, Send, type LucideIcon } from "lucide-react";
 import { YandexBusinessMap } from "@/components/pages/yandex-business-map";
-import { LocationMap } from "@/components/pages/yandex-map";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { site, locations } from "@/lib/site";
@@ -35,8 +34,6 @@ function Row({
   );
 }
 
-const [veteranov, kazakova] = locations;
-
 const newTabHint = <span className="sr-only">, откроется в новой вкладке</span>;
 
 export default function ContactsPage() {
@@ -51,7 +48,16 @@ export default function ContactsPage() {
             lead="Свяжитесь с нами по вопросам аренды, выкупа или ремонта. Перед приездом согласуйте время визита."
           />
 
-          <div className="mt-12 grid items-start gap-10 lg:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:mt-8">
+            {locations.map((location) => (
+              <section key={location.mapsHref} aria-label={location.address} className="min-w-0">
+                <h2 className="mb-3 text-lg font-semibold text-chalk">{location.label}</h2>
+                <YandexBusinessMap location={location} />
+              </section>
+            ))}
+          </div>
+
+          <div className="mt-8">
             <address className="not-italic">
               <dl className="divide-y divide-graphite-700 border-y border-graphite-700">
                 <Row icon={MapPin} label="Адреса точек выдачи">
@@ -99,16 +105,6 @@ export default function ContactsPage() {
 
             </address>
 
-            <div className="grid min-w-0 gap-8">
-              <section aria-labelledby="map-veteranov">
-                <h2 id="map-veteranov" className="mb-3 text-lg font-semibold text-chalk">{veteranov.address}</h2>
-                <YandexBusinessMap location={veteranov} />
-              </section>
-              <section aria-labelledby="map-kazakova">
-                <h2 id="map-kazakova" className="mb-3 text-lg font-semibold text-chalk">{kazakova.address}</h2>
-                <LocationMap location={kazakova} />
-              </section>
-            </div>
           </div>
         </Container>
       </section>

@@ -136,12 +136,12 @@ export const bikes: Bike[] = [
       "Отсутствие в чёрных списках продавца",
     ] }],
     photos: [
+      photo("u7-06", "Wenbox U7, вид сбоку слева"),
       photo("u7-01", "Wenbox U7, вид спереди сбоку", "Wenbox U7"),
       photo("u7-02", "Wenbox U7, вид сзади сбоку"),
       photo("u7-03", "Wenbox U7, вид сбоку справа"),
       photo("u7-04", "Wenbox U7, передняя фара и колесо"),
       photo("u7-05", "Wenbox U7, вид спереди слева"),
-      photo("u7-06", "Wenbox U7, вид сбоку слева"),
     ],
   },
 ];

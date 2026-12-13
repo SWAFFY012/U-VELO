@@ -1025,3 +1025,26 @@ body { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
   from { opacity: 0; transform: translateY(-0.5rem); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  details[open] > .catalog-panel { animation: catalog-in 420ms cubic-bezier(.2,.75,.25,1) both; }
+}
+
+.calc-choice[aria-pressed="true"] {
+  border-color: #ffac54;
+  background-color: #6b3b20;
+  box-shadow: 0 6px 18px rgb(255 138 46 / 24%);
+}
+.calc-modes .calc-choice[aria-pressed="true"] {
+  color: #271911;
+  background-color: #ffddb6;
+  box-shadow: none;
+}
+.calc-book {
+  background-color: #ffb35c;
+  box-shadow: 0 0 0 3px rgb(255 138 46 / 26%), 0 0 26px rgb(255 138 46 / 45%);
+  transition-property: transform, box-shadow, color, background-color;
+}
+.calc-book:is(:hover, :focus-visible) {
+  box-shadow: 0 0 0 4px rgb(255 177 93 / 45%), 0 0 34px rgb(255 138 46 / 65%);
+}

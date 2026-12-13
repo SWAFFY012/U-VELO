@@ -4,10 +4,12 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { buyoutBikes, rentBikes } from "@/data/bikes";
 import { formatPrice } from "@/lib/format";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { site } from "@/lib/site";
 
-const choice = "min-h-11 rounded-xl border border-amber/30 px-3 py-2 font-bold hover:border-amber aria-pressed:bg-copper aria-pressed:text-graphite-950";
-const contact = "inline-flex min-h-11 items-center rounded-xl border border-amber/40 px-3 font-bold hover:bg-copper hover:text-graphite-950";
+const choice = "calc-choice flex-col !gap-0.5 min-h-14 w-full whitespace-normal px-2 py-2 text-sm font-extrabold sm:text-base";
+const contact = "min-h-11 px-3";
+
 
 export function BikeCalculator() {
   const [mode, setMode] = useState<"rent" | "buyout">("rent");
@@ -37,8 +39,10 @@ export function BikeCalculator() {
 
   function batteryOptions() {
     return packages.map((option, index) => (
-      <button key={option.batteryLabel} className={choice} aria-pressed={packageIndex === index}
-        onClick={() => setPackageIndex(index)}>{option.batteryLabel}</button>
+      <Button variant="secondary" key={option.batteryLabel} className={choice} aria-pressed={packageIndex === index}
+        onClick={() => setPackageIndex(index)}><span>{option.batteryLabel}</span>{option.week != null && (
+          <span className="text-xs font-bold opacity-80">{formatPrice(option.week)}/нед.</span>
+        )}</Button>
     ));
   }
 
@@ -47,46 +51,48 @@ export function BikeCalculator() {
       <Image {...{ src: photo.src, alt: photo.alt, width: photo.width, height: photo.height }}
         sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] size-full max-h-[38rem] object-cover" />
       <div className="flex min-w-0 flex-col gap-4 bg-gradient-to-br from-[#40291e] to-[#60351f] p-4 sm:p-6 lg:justify-center lg:gap-6 lg:p-9">
-        <div role="group" aria-label="Услуга" className="grid grid-cols-2 gap-2">
+        <div role="group" aria-label="Услуга" className="calc-modes grid grid-cols-2 gap-1 rounded-2xl border border-amber/30 bg-graphite-950/30 p-1">
           {(["rent", "buyout"] as const).map((option) => (
-            <button key={option} className={choice} aria-pressed={mode === option} onClick={() => {
+            <Button variant="secondary" key={option} className={choice} aria-pressed={mode === option} onClick={() => {
               setMode(option);
               if (!(option === "rent" ? bike.rent.offered : bike.buyout)) setSlug("");
               resetOptions();
-            }}>{option === "rent" ? "Аренда" : "Выкуп"}</button>
+            }}>{option === "rent" ? "Аренда" : "Выкуп"}</Button>
           ))}
         </div>
-        <div role="group" aria-label="Модель" className="flex flex-wrap gap-2">
+        <div role="group" aria-label="Модель" className="grid grid-cols-3 gap-2">
           {models.map((model) => (
-            <button key={model.slug} className={choice} aria-pressed={bike.slug === model.slug} onClick={() => {
+            <Button variant="secondary" key={model.slug} className={choice} aria-pressed={bike.slug === model.slug} onClick={() => {
               setSlug(model.slug);
               resetOptions();
-            }}>{model.name}</button>
+            }}>{model.name}</Button>
           ))}
         </div>
-        <div role="group" aria-label="Аккумулятор" className="flex flex-wrap gap-2">{batteryOptions()}</div>
+        <div role="group" aria-label="Аккумулятор" className="flex gap-2">{batteryOptions()}</div>
         {mode === "rent" && periods.length > 1 && (
-          <div role="group" aria-label="Срок аренды" className="flex flex-wrap gap-2">
+          <div role="group" aria-label="Срок аренды" className="grid grid-cols-3 gap-2">
             {periods.map((option) => (
-              <button key={option.id} className={choice} aria-pressed={period === option.id}
-                onClick={() => setPeriod(option.id)}>{option.label}</button>
+              <Button variant="secondary" key={option.id} className={choice} aria-pressed={period === option.id}
+                onClick={() => setPeriod(option.id)}>{option.label}</Button>
             ))}
           </div>
         )}
+        <div className="grid items-center gap-4 min-[560px]:grid-cols-[1fr_auto]">
         <div aria-live="polite">
-          <strong className="text-3xl text-amber">{price == null ? "Уточнить цену" : formatPrice(price)}</strong>
-          {price != null && <span className="ml-2">{mode === "buyout" ? `в неделю · ${buyout?.weeks} недель` : `за ${periods.find((option) => option.id === period)?.label}`}</span>}
+          <strong className="block text-4xl leading-tight text-amber">{price == null ? "Уточнить цену" : formatPrice(price)}</strong>
+          {price != null && <span className="text-sm">{mode === "buyout" ? `в неделю · ${buyout?.weeks} недель` : `за ${periods.find((option) => option.id === period)?.label}`}</span>}
         </div>
-        <button className="min-h-12 rounded-xl bg-copper px-4 font-extrabold text-graphite-950 hover:bg-amber"
-          onClick={() => dialog.current?.showModal()}>Забронировать</button>
+        <Button size="lg" className="calc-book min-h-16 rounded-2xl px-5 font-extrabold"
+          onClick={() => dialog.current?.showModal()}>Забронировать <span aria-hidden="true">→</span></Button>
+        </div>
         <div className="flex flex-wrap gap-2">
-          <a className={contact} href={site.phoneHref}>{site.phone}</a>
-          <a className={contact} href={site.telegram}>Telegram</a>
-          <a className={contact} href={site.whatsapp}>WhatsApp</a>
+          <ButtonLink variant="secondary" className={contact} href={site.phoneHref}>{site.phone}</ButtonLink>
+          <ButtonLink variant="secondary" className={contact} href={site.telegram}>Telegram</ButtonLink>
+          <ButtonLink variant="secondary" className={contact} href={site.whatsapp}>WhatsApp</ButtonLink>
         </div>
       </div>
       <dialog ref={dialog} className="fixed inset-0 m-auto max-h-[85dvh] w-[min(62rem,calc(100%-1.5rem))] rounded-3xl border border-copper/50 bg-[#432b1f] p-6 text-chalk backdrop:bg-black/75 backdrop:backdrop-blur-sm motion-safe:open:animate-[catalog-in_.24s_ease-out]" aria-labelledby="booking-title">
-        <form method="dialog" className="mb-3 text-right"><button className={contact}>Закрыть</button></form>
+        <form method="dialog" className="mb-3 text-right"><Button variant="secondary" type="submit" className={contact}>Закрыть</Button></form>
         <h2 id="booking-title" className="mb-4 text-lg font-bold">Бронь байка</h2>
         <div className="grid gap-4 md:grid-cols-2 md:items-start md:gap-7">
           <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height}
@@ -101,9 +107,9 @@ export function BikeCalculator() {
             </div>
             <p className="my-4 font-bold text-amber" aria-live="polite">{price == null ? "Уточнить цену" : formatPrice(price)}</p>
             <div className="flex flex-wrap gap-2">
-              <a className={contact} href={site.phoneHref}>{site.phone}</a>
-              <a className={contact} href={`${site.telegram}?text=${encodeURIComponent(bookingMessage())}`}>Telegram</a>
-              <a className={contact} href={`${site.whatsapp}?text=${encodeURIComponent(bookingMessage())}`}>WhatsApp</a>
+              <ButtonLink variant="secondary" className={contact} href={site.phoneHref}>{site.phone}</ButtonLink>
+              <ButtonLink variant="secondary" className={contact} href={`${site.telegram}?text=${encodeURIComponent(bookingMessage())}`}>Telegram</ButtonLink>
+              <ButtonLink variant="secondary" className={contact} href={`${site.whatsapp}?text=${encodeURIComponent(bookingMessage())}`}>WhatsApp</ButtonLink>
             </div>
           </div>
         </div>

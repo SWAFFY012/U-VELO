@@ -26,9 +26,9 @@ export function CatalogMenu() {
       }
     }}>
       <summary ref={trigger} className="flex min-h-11 cursor-pointer list-none items-center gap-1 whitespace-nowrap text-sm font-bold text-amber [&::-webkit-details-marker]:hidden">
-        Каталог <ChevronDown aria-hidden="true" size={16} className="group-open/catalog:rotate-180" />
+        Каталог <ChevronDown aria-hidden="true" size={16} className="transition-transform duration-300 motion-reduce:transition-none group-open/catalog:rotate-180" />
       </summary>
-      <div className="absolute inset-x-3 top-full max-h-[75dvh] overflow-auto rounded-2xl border border-amber/40 bg-gradient-to-br from-[#392820] to-[#633820] p-3 shadow-2xl motion-safe:animate-[catalog-in_.34s_ease-out] md:left-auto md:w-[35rem] xl:top-[calc(100%+1rem)] xl:right-auto xl:left-1/2 xl:-translate-x-1/2">
+      <div className="absolute inset-x-3 top-full max-h-[75dvh] overflow-auto rounded-2xl border border-amber/40 bg-gradient-to-br from-[#392820] to-[#633820] p-3 shadow-2xl catalog-panel md:left-auto md:w-[35rem] xl:top-[calc(100%+1rem)] xl:right-auto xl:left-1/2 xl:-translate-x-1/2">
         <ul className="grid gap-2 sm:grid-cols-2">
           {bikes.map((bike) => (
             <li key={bike.slug} className="rounded-xl border border-amber/20 bg-graphite-950/35 p-2">

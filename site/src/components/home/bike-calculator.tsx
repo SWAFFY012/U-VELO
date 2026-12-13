@@ -45,8 +45,8 @@ export function BikeCalculator() {
   return (
     <div id="price-calculator" className="grid overflow-hidden rounded-3xl border border-amber/40 bg-[#39261e]/95 shadow-2xl lg:grid-cols-2">
       <Image {...{ src: photo.src, alt: photo.alt, width: photo.width, height: photo.height }}
-        sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] size-full max-h-[32rem] object-cover" />
-      <div className="flex min-w-0 flex-col gap-4 bg-gradient-to-br from-[#40291e] to-[#60351f] p-4 sm:p-6">
+        sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] size-full max-h-[38rem] object-cover" />
+      <div className="flex min-w-0 flex-col gap-4 bg-gradient-to-br from-[#40291e] to-[#60351f] p-4 sm:p-6 lg:justify-center lg:gap-6 lg:p-9">
         <div role="group" aria-label="Услуга" className="grid grid-cols-2 gap-2">
           {(["rent", "buyout"] as const).map((option) => (
             <button key={option} className={choice} aria-pressed={mode === option} onClick={() => {
@@ -85,16 +85,27 @@ export function BikeCalculator() {
           <a className={contact} href={site.whatsapp}>WhatsApp</a>
         </div>
       </div>
-      <dialog ref={dialog} className="fixed inset-0 m-auto max-h-[85dvh] w-[min(30rem,calc(100%-2rem))] rounded-3xl border border-copper/50 bg-[#432b1f] p-6 text-chalk backdrop:bg-black/70" aria-labelledby="booking-title">
+      <dialog ref={dialog} className="fixed inset-0 m-auto max-h-[85dvh] w-[min(62rem,calc(100%-1.5rem))] rounded-3xl border border-copper/50 bg-[#432b1f] p-6 text-chalk backdrop:bg-black/75 backdrop:backdrop-blur-sm motion-safe:open:animate-[catalog-in_.24s_ease-out]" aria-labelledby="booking-title">
         <form method="dialog" className="mb-3 text-right"><button className={contact}>Закрыть</button></form>
-        <h2 id="booking-title" className="text-2xl font-bold">{bike.name}</h2>
-        <p className="my-3">Выберите аккумулятор и подтвердите бронь у менеджера.</p>
-        <div role="group" aria-label="Аккумулятор для брони" className="flex flex-wrap gap-2">{batteryOptions()}</div>
-        <p className="my-4 font-bold text-amber" aria-live="polite">{price == null ? "Уточнить цену" : formatPrice(price)}</p>
-        <div className="flex flex-wrap gap-2">
-          <a className={contact} href={site.phoneHref}>{site.phone}</a>
-          <a className={contact} href={`${site.telegram}?text=${encodeURIComponent(bookingMessage())}`}>Telegram</a>
-          <a className={contact} href={`${site.whatsapp}?text=${encodeURIComponent(bookingMessage())}`}>WhatsApp</a>
+        <h2 id="booking-title" className="mb-4 text-lg font-bold">Бронь байка</h2>
+        <div className="grid gap-4 md:grid-cols-2 md:items-start md:gap-7">
+          <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height}
+            sizes="(min-width: 768px) 480px, 95vw" className="max-h-[35dvh] w-full rounded-2xl object-cover md:max-h-none" />
+          <div>
+            <p className="text-3xl font-extrabold">{bike.name}</p>
+            <p className="mt-1 text-ash">{bike.summary}</p>
+            <p className="my-3">Выберите аккумулятор и подтвердите бронь у менеджера.</p>
+            <div className="rounded-2xl border border-copper/30 bg-graphite-950/25 p-3">
+              <p className="mb-2 font-bold">Аккумулятор</p>
+              <div role="group" aria-label="Аккумулятор для брони" className="flex flex-wrap gap-2">{batteryOptions()}</div>
+            </div>
+            <p className="my-4 font-bold text-amber" aria-live="polite">{price == null ? "Уточнить цену" : formatPrice(price)}</p>
+            <div className="flex flex-wrap gap-2">
+              <a className={contact} href={site.phoneHref}>{site.phone}</a>
+              <a className={contact} href={`${site.telegram}?text=${encodeURIComponent(bookingMessage())}`}>Telegram</a>
+              <a className={contact} href={`${site.whatsapp}?text=${encodeURIComponent(bookingMessage())}`}>WhatsApp</a>
+            </div>
+          </div>
         </div>
       </dialog>
     </div>

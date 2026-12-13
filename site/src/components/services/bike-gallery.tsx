@@ -15,11 +15,13 @@ export function BikeGallery({
   photos,
   eager,
   className,
+  rounded = false,
 }: {
   photos: BikePhoto[];
   /** Первая модель на странице видна сразу: её главное фото грузим без отложенной загрузки. */
   eager?: boolean;
   className?: string;
+  rounded?: boolean;
 }) {
   const thumbs = useRef<HTMLDivElement>(null);
   const main = photos[0];
@@ -35,9 +37,9 @@ export function BikeGallery({
         type="button"
         onClick={openFirst}
         aria-label={`Открыть фото на весь экран: ${main.alt}`}
-        className="group block w-full rounded-[4px]"
+        className={cn("group block w-full", rounded ? "rounded-3xl" : "rounded-[4px]")}
       >
-        <span className="relative block aspect-[4/3] overflow-hidden rounded-[4px] bg-graphite-800">
+        <span className={cn("relative block aspect-[4/3] overflow-hidden bg-graphite-800", rounded ? "rounded-3xl" : "rounded-[4px]")}>
           <Image
             src={main.src}
             alt={main.alt}
@@ -51,7 +53,7 @@ export function BikeGallery({
         </span>
       </button>
 
-      <div ref={thumbs}>
+      <div ref={thumbs} className={rounded ? "[&_button]:rounded-xl" : undefined}>
         <LightboxGrid
           images={photos}
           featureFirst={false}

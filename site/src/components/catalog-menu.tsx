@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { bikes } from "@/data/bikes";
-import { bikeHighlights } from "@/data/bikes";
 
 export function CatalogMenu() {
   const [open, setOpen] = useState(false);
@@ -52,7 +51,7 @@ export function CatalogMenu() {
                   <Image src={bike.photos[0].src} alt="" width={72} height={72} className="size-16 shrink-0 rounded-lg object-cover" />
                   <div className="text-sm">
                     <div className="font-extrabold">{bike.name}</div>
-                    <p>{bikeHighlights(bike)}</p>
+                    <p className="line-clamp-2">{bike.tagline}</p>
                   </div>
                 </Link>
               </li>

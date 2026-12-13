@@ -1,15 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { Phone, Send, MessageCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { bikes, buyoutBikes, rentBikes } from "@/data/bikes";
+import { bikes, buyoutBikes, rentBikes, bikePackages } from "@/data/bikes";
 import { formatPrice } from "@/lib/format";
-import { Button, ButtonLink } from "@/components/ui/button";
-import { site } from "@/lib/site";
+import { Button } from "@/components/ui/button";
+import { BookingDialog } from "@/components/services/booking-dialog";
 
 const choice = "calc-choice flex-col !gap-0.5 min-h-14 w-full whitespace-normal px-2 py-2 text-sm font-extrabold sm:text-base";
-const contact = "booking-contact min-h-14 px-2 text-lg font-bold";
 
 
 export function BikeCalculator() {
@@ -21,9 +19,7 @@ export function BikeCalculator() {
   const models = mode === "rent" ? rentBikes : buyoutBikes;
   const bike = models.find((model) => model.slug === slug) ?? models[0];
   const buyout = bike.buyout;
-  const packages = mode === "rent"
-    ? bike.rent.weeklyPackages ?? [{ batteryLabel: `1 АКБ · ${bike.specs.voltage} В / ${bike.specs.batteryAh} А·ч`, week: bike.rent.week }]
-    : buyout ? [{ batteryLabel: buyout.batteryLabel ?? "Без аккумулятора", week: buyout.week }, ...bike.additionalBuyouts ?? []] : [];
+  const packages = bikePackages(bike, mode);
   const selected = packages[packageIndex];
   const periods = [
     { id: "day", label: "1 день", price: bike.rent.day },
@@ -112,32 +108,8 @@ export function BikeCalculator() {
             onClick={() => dialog.current?.showModal()}>Забронировать <span aria-hidden="true">→</span></Button>
         </div>
       </div>
-      <dialog data-lenis-prevent ref={dialog} className="fixed inset-0 m-auto max-h-[85dvh] w-[min(62rem,calc(100%-1.5rem))] rounded-3xl border border-copper/50 bg-[#432b1f] p-6 text-chalk backdrop:bg-black/75 backdrop:backdrop-blur-sm motion-safe:open:animate-[catalog-in_.24s_ease-out]" aria-labelledby="booking-title">
-        <form method="dialog" className="mb-3 text-right"><Button variant="secondary" type="submit">Закрыть</Button></form>
-        <h2 id="booking-title" className="mb-4 text-lg font-bold">Бронь байка</h2>
-        <div className="grid gap-4 md:grid-cols-2 md:items-start md:gap-7">
-          <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height}
-            sizes="(min-width: 768px) 480px, 95vw" className="max-h-[35dvh] w-full rounded-2xl object-cover md:max-h-none" />
-          <div>
-            <p className="text-3xl font-extrabold">{bike.name}</p>
-            <p className="mt-1 text-ash">{bike.summary}</p>
-            <p className="mt-3 font-bold">{mode === "rent" ? "Аренда" : "Выкуп"} · {selected?.batteryLabel}</p>
-            {mode === "buyout" && <p className="mt-4 text-sm font-bold">Общая цена выкупа</p>}
-            <p className="mt-2 text-5xl font-black tracking-tight text-amber sm:text-6xl">{total == null ? "Уточнить цену" : formatPrice(total)}</p>
-            <p className="mb-4">{term}</p>
-            <div className="grid gap-3 min-[460px]:grid-cols-2 md:max-lg:grid-cols-1">
-              <ButtonLink variant="flat" className={contact + " col-span-full"} href={site.phoneHref}><Phone aria-hidden size={21} />{site.phone}</ButtonLink>
-              <ButtonLink variant="flat" className={contact} href={`${site.telegram}?text=${encodeURIComponent(bookingMessage())}`}><Send aria-hidden size={21} />Telegram</ButtonLink>
-              <ButtonLink variant="flat" className={contact} href={`${site.whatsapp}?text=${encodeURIComponent(bookingMessage())}`}><MessageCircle aria-hidden size={21} />WhatsApp</ButtonLink>
-            </div>
-          </div>
-        </div>
-      </dialog>
+      <BookingDialog dialogRef={dialog} bike={bike} photo={photo} mode={mode}
+        batteryLabel={selected?.batteryLabel ?? ""} total={total} term={term} />
     </div>
   );
-
-  function bookingMessage() {
-    const term = mode === "rent" ? periods.find((option) => option.id === period)?.label : `${buyout?.weeks} недель`;
-    return `Здравствуйте! Хочу забронировать ${bike.name}. ${mode === "rent" ? "Аренда" : "Выкуп"}, ${selected?.batteryLabel}, ${term}.`;
-  }
 }

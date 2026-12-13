@@ -17,6 +17,10 @@ export interface Bike {
   name: string;
   /** Короткое описание одной строкой. */
   summary: string;
+  manufacturer: string;
+  tagline: string;
+  description: string;
+  advantages: [string, string, string];
   color: string;
   specs: {
     rangeKm: number | null;
@@ -50,6 +54,10 @@ export const bikes: Bike[] = [
   {
     slug: "wenbox-u2",
     name: "Wenbox U2",
+    manufacturer: "Wenbox",
+    tagline: "Для ежедневных маршрутов доставки",
+    description: "Багажник помогает перевозить сумку с заказами, а светодиодная фара освещает дорогу на вечерних маршрутах. Дисковые тормоза пригодятся на сменах с частыми остановками.",
+    advantages: ["Багажник для сумки с заказами", "Светодиодная фара для вечерних смен", "Дисковые тормоза"],
     summary: "Рабочая лошадка для доставки: багажник, дисковые тормоза, яркая фара.",
     color: "Чёрный с оранжевым",
     specs: { rangeKm: 80, batteryAh: 45, voltage: 60, maxSpeedKmh: 60, motorW: null, loadKg: null },
@@ -69,6 +77,10 @@ export const bikes: Bike[] = [
   {
     slug: "wenbox-u2-pro",
     name: "Wenbox U2 Pro",
+    manufacturer: "Wenbox",
+    tagline: "Для долгих смен в седле",
+    description: "Широкое сиденье со спинкой удобно на длинных маршрутах, а задняя подвеска смягчает неровности. Дополнительный багажник даёт место для сумки с заказами.",
+    advantages: ["Широкое сиденье со спинкой", "Задняя амортизация на неровной дороге", "Дополнительный багажник"],
     summary: "Широкое сиденье со спинкой и мягкая подвеска: удобно весь день в седле.",
     color: "Зелёный с оранжевым",
     specs: { rangeKm: 80, batteryAh: 45, voltage: 60, maxSpeedKmh: 60, motorW: null, loadKg: null },
@@ -99,6 +111,10 @@ export const bikes: Bike[] = [
   {
     slug: "strong-gs350",
     name: "Strong 350Z (U7 Pro)",
+    manufacturer: "Strong",
+    tagline: "Широкие колёса и выбор комплектации",
+    description: "Модель для доставки с широкими колёсами и дисковыми тормозами. Можно взять байк под свой аккумулятор или арендовать комплектацию с одной или двумя батареями под свой график.",
+    advantages: ["Комплектации без АКБ, с одной или двумя АКБ", "Широкие колёса", "Дисковые тормоза"],
     summary: "Электровелосипед для доставки: мотор 2 000 Вт, дисковые тормоза и широкие колёса.",
     color: "Синий с оранжевым",
     specs: { rangeKm: 110, batteryAh: null, voltage: null, maxSpeedKmh: 80, motorW: 2000, loadKg: null },
@@ -124,6 +140,10 @@ export const bikes: Bike[] = [
   {
     slug: "wenbox-u7",
     name: "Wenbox U7",
+    manufacturer: "Wenbox",
+    tagline: "Байк для доставки с выкупом",
+    description: "Подходит курьерам, которые хотят со временем оставить байк себе. Можно оформить версию без батареи или взять комплект с одной АКБ. Платёж вносится раз в неделю, после всех платежей байк переходит в собственность.",
+    advantages: ["Выбор комплектации с АКБ или без неё", "До 110 км с АКБ 60 В · 55 А·ч", "Фиксированный недельный платёж"],
     summary: "Аренда с выкупом: фиксированный платёж раз в неделю на 26 недель. После всех платежей велосипед становится вашим.",
     color: "Без АКБ или с одной АКБ",
     batteryNote: "Без АКБ или 60 В / 55 А·ч",
@@ -173,4 +193,21 @@ export function bikeHighlights(bike: Bike) {
     .sort((a, b) => ["Аккумулятор", "Скорость", "Запас хода"].indexOf(a.label) - ["Аккумулятор", "Скорость", "Запас хода"].indexOf(b.label))
     .map(row => `${row.label} ${row.value}`)
     .join(" / ");
+}
+
+export function bikePackages(bike: Bike, mode: "rent" | "buyout") {
+  if (mode === "buyout") {
+    const offer = bike.buyout;
+    return offer ? [
+      { batteryLabel: offer.batteryLabel ?? "Без аккумулятора", week: offer.week },
+      ...bike.additionalBuyouts ?? [],
+    ] : [];
+  }
+
+  if (!bike.rent.offered) return [];
+  const { voltage, batteryAh } = bike.specs;
+  return bike.rent.weeklyPackages ?? [{
+    batteryLabel: voltage != null && batteryAh != null ? `1 АКБ · ${voltage} В / ${batteryAh} А·ч` : "Уточнить комплектацию",
+    week: bike.rent.week,
+  }];
 }

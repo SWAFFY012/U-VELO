@@ -1126,3 +1126,75 @@ body { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: reduce) {
   .catalog-panel { transition: none; }
 }
+
+.earnings-range {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+  height: 44px;
+  --range-fill: linear-gradient(90deg, #ffb663, #ff7926);
+  --range-track: linear-gradient(90deg, transparent var(--progress), #211813 var(--progress)), var(--range-fill);
+}
+.earnings-range::-webkit-slider-runnable-track {
+  height: 11px;
+  border-radius: 99px;
+  background: var(--range-track);
+  box-shadow: 0 0 12px #ff8a2e32;
+}
+.earnings-range::-moz-range-track {
+  height: 11px;
+  border-radius: 99px;
+  background: var(--range-track);
+  box-shadow: 0 0 12px #ff8a2e32;
+}
+.earnings-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 23px;
+  height: 23px;
+  margin-top: -6px;
+  border-radius: 50%;
+  border: 2px solid #ffd6a4;
+  background: var(--range-fill);
+  box-shadow: 0 2px 12px #ff8a2e85;
+  transition: scale .18s ease;
+}
+.earnings-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  border: 2px solid #ffd6a4;
+  background: var(--range-fill);
+  box-shadow: 0 2px 12px #ff8a2e85;
+  transition: scale .18s ease;
+}
+.earnings-range:active::-webkit-slider-thumb { scale: 1.15; }
+.earnings-range:active::-moz-range-thumb { scale: 1.15; }
+.earnings-glass {
+  border: 1px solid #ff8a2e65;
+  background-color: rgb(42 27 20 / 88%);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 5px 24px #ff8a2e19;
+}
+.earnings-menu {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 -.35rem;
+  transition: opacity .2s, translate .2s, visibility 0s .2s;
+}
+.earnings-menu[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  translate: none;
+  transition-delay: 0s;
+}
+@keyframes booking-glow {
+  50% { box-shadow: 0 0 24px #ff8a2e70; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .model-book { animation: booking-glow 3s ease-in-out 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .earnings-menu { transition: none; }
+}

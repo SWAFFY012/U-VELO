@@ -54,10 +54,12 @@ export default function BuyPage() {
                           <details>
                             <summary>
                               <span>{item.batteryLabel}</span>
-                              <strong>{formatPrice(item.week)} <small>/ нед.</small></strong>
+                              <span className="grid gap-1 text-right">
+                                <strong className="text-xl">{formatPrice(item.week * offer.weeks)}</strong>
+                                <small>{formatPrice(item.week)} × {offer.weeks} недель</small>
+                              </span>
                             </summary>
                             <div className={styles.terms}>
-                              <p>{formatPrice(item.week * offer.weeks)} за {offer.weeks} недель</p>
                               {item.rangeKm && <p>Заявленный запас хода до {item.rangeKm} км</p>}
                               {item.noDeposit && <p>Без залога</p>}
                               {!!item.requirements?.length && <ul>{item.requirements.map((text) => <li key={text}>{text}</li>)}</ul>}

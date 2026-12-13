@@ -38,7 +38,8 @@ export function BikeCalculator() {
     setPeriod("week");
   }
 
-  const term = mode === "buyout" ? `в неделю · ${buyout?.weeks} недель` : `за ${periods.find(option => option.id === period)?.label}`;
+  const total = mode === "buyout" && buyout && price != null ? price * buyout.weeks : price;
+  const term = mode === "buyout" && buyout && price != null ? `${formatPrice(price)} × ${buyout.weeks} недель` : `за ${periods.find(option => option.id === period)?.label}`;
 
   useEffect(() => {
     function selectFromCatalog() {
@@ -101,8 +102,9 @@ export function BikeCalculator() {
         )}
         <div className="grid items-center gap-4 sm:max-lg:grid-cols-2 xl:grid-cols-2">
           <div aria-live="polite">
+            {mode === "buyout" && <p className="mb-2 text-sm font-bold">Общая цена выкупа</p>}
             <strong className="nums block text-[clamp(2.75rem,4.3vw,4rem)] leading-none font-black tracking-tight text-amber">
-              {price == null ? "Уточнить цену" : formatPrice(price)}
+              {total == null ? "Уточнить цену" : formatPrice(total)}
             </strong>
             {price != null && <span className="mt-2 block text-base font-semibold">{term}</span>}
           </div>
@@ -120,7 +122,8 @@ export function BikeCalculator() {
             <p className="text-3xl font-extrabold">{bike.name}</p>
             <p className="mt-1 text-ash">{bike.summary}</p>
             <p className="mt-3 font-bold">{mode === "rent" ? "Аренда" : "Выкуп"} · {selected?.batteryLabel}</p>
-            <p className="mt-4 text-5xl font-black tracking-tight text-amber sm:text-6xl">{price == null ? "Уточнить цену" : formatPrice(price)}</p>
+            {mode === "buyout" && <p className="mt-4 text-sm font-bold">Общая цена выкупа</p>}
+            <p className="mt-2 text-5xl font-black tracking-tight text-amber sm:text-6xl">{total == null ? "Уточнить цену" : formatPrice(total)}</p>
             <p className="mb-4">{term}</p>
             <div className="grid gap-3 min-[460px]:grid-cols-2 md:max-lg:grid-cols-1">
               <ButtonLink variant="flat" className={contact + " col-span-full"} href={site.phoneHref}><Phone aria-hidden size={21} />{site.phone}</ButtonLink>

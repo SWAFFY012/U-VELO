@@ -1,3 +1,4 @@
+import { MarkerHighlight } from "@/components/ui/marker-highlight";
 import Image from "next/image";
 import { RentalOffers } from "@/components/home/rental-offers";
 import { Reviews } from "@/components/home/reviews";
@@ -17,7 +18,7 @@ export default function HomePage() {
         <Container>
           <h1 id="home-title" className="font-display text-[clamp(.95rem,5.4vw,4.5rem)] leading-[1.08] font-extrabold drop-shadow-[0_2px_12px_#21140e]">
             <span className="block whitespace-nowrap">Аренда электровелосипедов</span>
-            <span className="mt-2 block w-fit rounded-[.22em] bg-gradient-to-br from-[#ffd18c] via-[#ffac54] to-[#ff8429] px-[.24em] pt-[.04em] pb-[.11em] text-[1.29em] text-[#2b160e] drop-shadow-none shadow-[0_8px_34px_#ff872946]">для курьеров</span>
+            <MarkerHighlight highlight="для курьеров" className="mt-2 text-[1.29em]" />
           </h1>
         </Container>
       </section>

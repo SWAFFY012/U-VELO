@@ -1048,3 +1048,39 @@ body { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
 .calc-book:is(:hover, :focus-visible) {
   box-shadow: 0 0 0 4px rgb(255 177 93 / 45%), 0 0 34px rgb(255 138 46 / 65%);
 }
+
+.marker-highlight {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: fit-content;
+  padding: .04em .25em .11em;
+  color: #111;
+  filter: none;
+}
+.marker-highlight::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: .19em;
+  background: linear-gradient(115deg, #ffd18c, var(--color-amber) 45%, var(--color-copper));
+  box-shadow: 0 0 .22em rgb(255 180 88 / 33%), 0 0 .6em rgb(255 138 46 / 32%);
+  transform: skewX(-8deg);
+}
+@keyframes booking-glow {
+  0%, 100% {
+    background-color: var(--color-copper);
+    box-shadow: 0 0 0 2px rgb(255 138 46 / 22%), 0 0 17px rgb(255 138 46 / 33%);
+  }
+  50% {
+    background-color: var(--color-amber);
+    box-shadow: 0 0 0 4px rgb(255 180 88 / 42%), 0 0 34px rgb(255 138 46 / 58%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .calc-book:not(:hover, :focus-visible, :active) {
+    animation: booking-glow 2.5s ease-in-out infinite;
+  }
+}
+.calc-book:active { transform: none; scale: none; }

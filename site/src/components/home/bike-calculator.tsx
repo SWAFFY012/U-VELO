@@ -77,18 +77,15 @@ export function BikeCalculator() {
             ))}
           </div>
         )}
-        <div className="grid items-center gap-4 min-[560px]:grid-cols-[1fr_auto]">
-        <div aria-live="polite">
-          <strong className="block text-4xl leading-tight text-amber">{price == null ? "Уточнить цену" : formatPrice(price)}</strong>
-          {price != null && <span className="text-sm">{mode === "buyout" ? `в неделю · ${buyout?.weeks} недель` : `за ${periods.find((option) => option.id === period)?.label}`}</span>}
-        </div>
-        <Button size="lg" className="calc-book min-h-16 rounded-2xl px-5 font-extrabold"
-          onClick={() => dialog.current?.showModal()}>Забронировать <span aria-hidden="true">→</span></Button>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <ButtonLink variant="secondary" className={contact} href={site.phoneHref}>{site.phone}</ButtonLink>
-          <ButtonLink variant="secondary" className={contact} href={site.telegram}>Telegram</ButtonLink>
-          <ButtonLink variant="secondary" className={contact} href={site.whatsapp}>WhatsApp</ButtonLink>
+        <div className="grid items-center gap-4 sm:max-lg:grid-cols-2 xl:grid-cols-2">
+          <div aria-live="polite">
+            <strong className="nums block text-[clamp(2.75rem,4.3vw,4rem)] leading-none font-black tracking-tight text-amber">
+              {price == null ? "Уточнить цену" : formatPrice(price)}
+            </strong>
+            {price != null && <span className="mt-2 block text-base font-semibold">{mode === "buyout" ? `в неделю · ${buyout?.weeks} недель` : `за ${periods.find((option) => option.id === period)?.label}`}</span>}
+          </div>
+          <Button size="lg" className="calc-book min-h-20 w-full rounded-2xl px-4 text-lg font-extrabold sm:min-h-24"
+            onClick={() => dialog.current?.showModal()}>Забронировать <span aria-hidden="true">→</span></Button>
         </div>
       </div>
       <dialog ref={dialog} className="fixed inset-0 m-auto max-h-[85dvh] w-[min(62rem,calc(100%-1.5rem))] rounded-3xl border border-copper/50 bg-[#432b1f] p-6 text-chalk backdrop:bg-black/75 backdrop:backdrop-blur-sm motion-safe:open:animate-[catalog-in_.24s_ease-out]" aria-labelledby="booking-title">

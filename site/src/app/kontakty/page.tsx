@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 };
 
 const linkClass =
-  "inline-flex min-h-11 items-center text-chalk underline decoration-graphite-600 underline-offset-4 transition-colors duration-150 hover:text-amber";
+  "inline-flex min-h-11 items-center text-copper font-semibold transition-colors duration-150 hover:text-amber";
 
-function Row({
+function ContactCard({
   icon: Icon,
   label,
   children,
@@ -24,11 +24,11 @@ function Row({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex gap-4 py-5">
-      <Icon aria-hidden="true" strokeWidth={1.75} className="mt-0.5 size-5 shrink-0 text-copper" />
+    <div className="flex gap-3 rounded-3xl border border-copper/25 bg-gradient-to-br from-[#342824] to-graphite-950 p-4 shadow-lg sm:gap-4 lg:p-6">
+      <Icon aria-hidden="true" strokeWidth={1.75} className="size-11 shrink-0 rounded-2xl bg-copper/10 p-2.5 text-copper" />
       <div className="flex min-w-0 flex-col gap-1">
-        <dt className="text-[0.9375rem] text-ash">{label}</dt>
-        <dd className="text-lg text-chalk">{children}</dd>
+        <dt className="text-base font-bold text-chalk">{label}</dt>
+        <dd className="text-base text-ash lg:text-lg">{children}</dd>
       </div>
     </div>
   );
@@ -57,59 +57,44 @@ export default function ContactsPage() {
             ))}
           </div>
 
-          <div className="mt-8">
-            <address className="not-italic">
-              <dl className="divide-y divide-graphite-700 border-y border-graphite-700">
-                <Row icon={MapPin} label="Адреса точек выдачи">
-                  {locations.map((loc, i) => (
-                    <div key={i} className={i > 0 ? "mt-3" : ""}>
-                      {loc.address}
-                      <a href={loc.mapsHref} target="_blank" rel="noopener noreferrer" className={`${linkClass} mt-1 text-sm`}>
-                        Открыть в Яндекс Картах
-                        {newTabHint}
-                      </a>
-                    </div>
+          <address className="mt-5 not-italic">
+            <dl className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+              {locations.map((location) => (
+                <ContactCard key={location.mapsHref} icon={MapPin} label="Адрес точки выдачи">
+                  <p>{location.address}</p>
+                  <a href={location.mapsHref} target="_blank" rel="noopener noreferrer" className={`${linkClass} text-sm`}>
+                    Открыть в Яндекс Картах{newTabHint}
+                  </a>
+                </ContactCard>
+              ))}
+              <ContactCard icon={Clock} label="График работы">
+                <span className="nums inline-block py-2">{site.hours}</span>
+              </ContactCard>
+              <ContactCard icon={Phone} label="Телефон">
+                <a id="phone" href={site.phoneHref} className={`${linkClass} nums text-lg lg:text-2xl`}>{site.phone}</a>
+              </ContactCard>
+              <ContactCard icon={Mail} label="Электронная почта">
+                <a href={`mailto:${site.email}`} className={linkClass}>{site.email}</a>
+              </ContactCard>
+              <ContactCard icon={MessageCircle} label="Написать нам">
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {[
+                    { name: "Telegram", href: site.telegram, icon: Send },
+                    { name: "WhatsApp", href: site.whatsapp, icon: MessageCircle },
+                    { name: "Авито", href: site.avitoHref, icon: MessageCircle },
+                  ].map(({ name, href, icon: Icon }) => (
+                    <a key={name} href={href} target="_blank" rel="noopener noreferrer"
+                      className={`${linkClass} gap-2 rounded-full border border-copper/40 bg-copper/10 px-3 text-sm hover:bg-graphite-950`}>
+                      <Icon aria-hidden="true" size={16} />
+                      {name}{newTabHint}
+                    </a>
                   ))}
-                </Row>
-                <Row icon={Clock} label="График работы">
-                  <span className="nums">{site.hours}</span>
-                </Row>
-                <Row icon={Phone} label="Телефон">
-                  <a id="phone" href={site.phoneHref} className={linkClass}>{site.phone}</a>
-                </Row>
-                <Row icon={Mail} label="Электронная почта">
-                  <a href={`mailto:${site.email}`} className={linkClass}>{site.email}</a>
-                </Row>
-                <Row icon={Send} label="Telegram">
-                  <a href={site.telegram} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    @U_Velo
-                    {newTabHint}
-                  </a>
-                </Row>
-                <Row icon={MessageCircle} label="WhatsApp">
-                  <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    Написать в WhatsApp
-                    {newTabHint}
-                  </a>
-                </Row>
-                <Row icon={MessageCircle} label="Связь">
-                  <a
-                    href={site.avitoHref}
-                    className="nums inline-flex min-h-11 items-center text-xl font-semibold text-chalk transition-colors duration-150 hover:text-amber"
-                  >
-                    Написать в Авито
-                  </a>
-                </Row>
-
-              </dl>
-
-            </address>
-
-          </div>
+                </div>
+              </ContactCard>
+            </dl>
+          </address>
         </Container>
       </section>
-
-
     </>
   );
 }

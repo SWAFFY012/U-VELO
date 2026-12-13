@@ -1,5 +1,5 @@
 import { ButtonLink } from "@/components/ui/button";
-import type { Bike } from "@/data/bikes";
+import { bikeHighlights, type Bike } from "@/data/bikes";
 import { cn } from "@/lib/cn";
 import { formatPrice } from "@/lib/format";
 import { BikeGallery } from "./bike-gallery";
@@ -9,30 +9,6 @@ export type CatalogMode = "rent" | "buy";
 
 const priceClass = "nums font-display font-semibold tracking-[-0.02em] whitespace-nowrap text-chalk";
 const labelClass = "text-[0.9375rem] text-ash";
-
-function RentPrices({ rent }: { rent: Bike["rent"] }) {
-  const tariffs = rent.weeklyPackages?.map(({ batteryLabel, week }) => ({
-    label: batteryLabel,
-    price: week,
-  })) ?? [
-    { label: "1 день", price: rent.day },
-    { label: "7 дней", price: rent.week },
-    { label: "30 дней", price: rent.month },
-  ].filter((item) => item.price !== null);
-  if (!tariffs.length) {
-    return null;
-  }
-  return (
-    <dl className={cn("grid gap-4", !rent.weeklyPackages && "grid-cols-2")}>
-      {tariffs.map((item) => (
-        <div key={item.label} className="flex min-w-0 flex-col gap-1">
-          <dt className={labelClass}>{item.label}</dt>
-          <dd className={cn(priceClass, "text-xl sm:text-2xl")}>{formatPrice(item.price!)}{rent.weeklyPackages && <span className="text-sm"> / нед.</span>}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
 
 function BuyoutPrice({ bike }: { bike: Bike }) {
   const offer = bike.buyout;
@@ -111,10 +87,14 @@ export function BikeRow({
         )}
 
         <div className="mt-8 flex flex-col gap-7 lg:mt-auto lg:pt-8">
-          {mode === "rent" ? <RentPrices rent={bike.rent} /> : <BuyoutPrice bike={bike} />}
+          {mode === "rent" ? <div className="space-y-3">
+            <p>{bike.summary}</p>
+            <p className="text-silver">{bikeHighlights(bike)}</p>
+          </div> : <BuyoutPrice bike={bike} />}
           <ButtonLink href="/kontakty" className="min-h-13 w-full px-7 text-base sm:w-auto sm:self-start">
             Связаться с нами
           </ButtonLink>
+          {mode === "rent" && <ButtonLink variant="secondary" href={`/catalog/${bike.slug}/`} className="sm:self-start">Подробнее</ButtonLink>}
         </div>
       </div>
     </article>

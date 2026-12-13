@@ -52,8 +52,8 @@ export const bikes: Bike[] = [
     name: "Wenbox U2",
     summary: "Рабочая лошадка для доставки: багажник, дисковые тормоза, яркая фара.",
     color: "Чёрный с оранжевым",
-    specs: { rangeKm: null, batteryAh: 45, voltage: 60, maxSpeedKmh: null, motorW: null, loadKg: null },
-    specNote: "Модель 2026 года.",
+    specs: { rangeKm: 80, batteryAh: 45, voltage: 60, maxSpeedKmh: 60, motorW: null, loadKg: null },
+    specNote: "Модель 2026 года. В описаниях указано до 80 км с одной АКБ и до 160 км с двумя АКБ 60 В / 45 А·ч. Комплектацию с двумя АКБ уточняйте при обращении.",
     rent: { offered: true, day: 850, week: 4900, month: 18000, deposit: null },
     photos: [
       photo("r5-01", "Wenbox U2, вид спереди", "Wenbox U2"),
@@ -71,8 +71,8 @@ export const bikes: Bike[] = [
     name: "Wenbox U2 Pro",
     summary: "Широкое сиденье со спинкой и мягкая подвеска: удобно весь день в седле.",
     color: "Зелёный с оранжевым",
-    specs: { rangeKm: null, batteryAh: 45, voltage: 60, maxSpeedKmh: 60, motorW: null, loadKg: null },
-    specNote: "Модель 2026 года.",
+    specs: { rangeKm: 80, batteryAh: 45, voltage: 60, maxSpeedKmh: 60, motorW: null, loadKg: null },
+    specNote: "Модель 2026 года с двойным сиденьем. Заявленный пробег с одной АКБ — до 80 км. В версии под выкуп с двумя АКБ 60 В / 45 А·ч — до 160 км. Для этой версии в объявлении указаны двигатель 1 500 Вт и вес 77,7 кг.",
     rent: { offered: true, day: 850, week: 4900, month: 18000, deposit: null },
     buyout: {
       week: 8050,
@@ -102,7 +102,7 @@ export const bikes: Bike[] = [
     summary: "Электровелосипед для доставки: мотор 2 000 Вт, дисковые тормоза и широкие колёса.",
     color: "Синий с оранжевым",
     specs: { rangeKm: 110, batteryAh: null, voltage: null, maxSpeedKmh: 80, motorW: 2000, loadKg: null },
-    batteryNote: "Без АКБ",
+    batteryNote: "0, 1 или 2 АКБ",
     specNote: "Запас хода 90–110 км и скорость до 60–80 км/ч заявлены продавцом. Дальность зависит от комплектации.",
     rent: { offered: true, day: null, week: strongBase.week, month: null, deposit: null, weeklyPackages: [strongBase, strongWithOneBattery, strongWithTwoBatteries] },
     buyout: { ...strongBase, weeks: 26, batteryIncluded: false, requirements: ["Паспорт РФ и гражданство Российской Федерации", "Отсутствие исполнительных производств и задолженностей у ФССП", "Отсутствие в чёрных списках продавца"] },
@@ -126,6 +126,8 @@ export const bikes: Bike[] = [
     name: "Wenbox U7",
     summary: "Аренда с выкупом: фиксированный платёж раз в неделю на 26 недель. После всех платежей велосипед становится вашим.",
     color: "Без АКБ или с одной АКБ",
+    batteryNote: "Без АКБ или 60 В / 55 А·ч",
+    specNote: "До 110 км с аккумулятором 60 В / 55 А·ч по данным объявления. Без АКБ батарея в комплект не входит.",
     specs: { rangeKm: null, batteryAh: null, voltage: null, maxSpeedKmh: 80, motorW: 2000, loadKg: null },
     rent: { offered: false, day: null, week: null, month: null, deposit: null },
     buyout: { week: 4900, weeks: 26, batteryIncluded: false, batteryLabel: "Без аккумулятора", requirements: [] },
@@ -163,4 +165,12 @@ export function bikeSpecRows(bike: Bike) {
   if (s.motorW !== null) rows.push({ label: "Мотор", value: `${s.motorW.toLocaleString("ru-RU")} Вт` });
   if (s.loadKg !== null) rows.push({ label: "Нагрузка", value: `до ${s.loadKg} кг` });
   return rows;
+}
+
+export function bikeHighlights(bike: Bike) {
+  return bikeSpecRows(bike)
+    .filter(row => ["Аккумулятор", "Скорость", "Запас хода"].includes(row.label))
+    .sort((a, b) => ["Аккумулятор", "Скорость", "Запас хода"].indexOf(a.label) - ["Аккумулятор", "Скорость", "Запас хода"].indexOf(b.label))
+    .map(row => `${row.label} ${row.value}`)
+    .join(" / ");
 }

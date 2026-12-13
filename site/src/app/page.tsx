@@ -1,10 +1,11 @@
+import { Earnings } from "@/components/home/earnings";
 import { MarkerHighlight } from "@/components/ui/marker-highlight";
 import Image from "next/image";
 import { RentalOffers } from "@/components/home/rental-offers";
 import { Reviews } from "@/components/home/reviews";
 import { BikeCalculator } from "@/components/home/bike-calculator";
 import { Container } from "@/components/ui/container";
-import { Advantages, Faq, Gallery, LeadBand, Models, Steps } from "@/components/home/sections";
+import { Advantages, Faq, Gallery, LeadBand, Steps } from "@/components/home/sections";
 
 export default function HomePage() {
   return (
@@ -29,7 +30,7 @@ export default function HomePage() {
       </section>
       <RentalOffers />
       <Advantages />
-      <Models />
+      <Earnings />
       <Steps />
       <Gallery />
       <Reviews />

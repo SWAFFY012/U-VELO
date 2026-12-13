@@ -5,7 +5,7 @@ export function QuickActions() {
   return (
     <nav aria-label="Быстрые действия" className="quick-actions">
       <ContactCard />
-      <InteractiveHoverLink href="/#models-title">Смотреть модели</InteractiveHoverLink>
+      <InteractiveHoverLink href="/catalog/">Смотреть модели</InteractiveHoverLink>
     </nav>
   );
 }

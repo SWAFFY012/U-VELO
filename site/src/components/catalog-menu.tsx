@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { bikes } from "@/data/bikes";
-import { formatPrice } from "@/lib/format";
+import { bikeHighlights } from "@/data/bikes";
 
 export function CatalogMenu() {
   const [open, setOpen] = useState(false);
@@ -48,24 +48,17 @@ export function CatalogMenu() {
           <ul className="grid gap-2 sm:grid-cols-2">
             {bikes.map((bike) => (
               <li key={bike.slug}>
-                <a href={`/#bike-${bike.slug}`} onClick={event => {
-                  setOpen(false);
-                  if (location.pathname === "/" && location.hash === event.currentTarget.hash) {
-                    event.preventDefault();
-                    window.dispatchEvent(new HashChangeEvent("hashchange"));
-                  }
-                }} className="catalog-model flex h-full items-center gap-2 rounded-xl border border-amber/20 bg-graphite-950/35 p-2">
+                <Link href={`/catalog/${bike.slug}/`} onClick={() => setOpen(false)} className="catalog-model flex h-full items-center gap-2 rounded-xl border border-amber/20 bg-graphite-950/35 p-2">
                   <Image src={bike.photos[0].src} alt="" width={72} height={72} className="size-16 shrink-0 rounded-lg object-cover" />
                   <div className="text-sm">
                     <div className="font-extrabold">{bike.name}</div>
-                    {bike.rent.week != null && <div>Аренда от {formatPrice(bike.rent.week)}/нед.</div>}
-                    {bike.buyout && <div>Выкуп от {formatPrice(bike.buyout.week)}/нед.</div>}
+                    <p>{bikeHighlights(bike)}</p>
                   </div>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
-          <Link href="/#models-title" onClick={() => setOpen(false)} className="mt-2 inline-flex min-h-11 items-center px-2 font-bold text-amber">Все модели →</Link>
+          <Link href="/catalog/" onClick={() => setOpen(false)} className="mt-2 inline-flex min-h-11 items-center px-2 font-bold text-amber">Все модели →</Link>
         </div>
       </div>
     </div>

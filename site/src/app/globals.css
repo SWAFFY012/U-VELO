@@ -840,6 +840,14 @@ body { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
   box-shadow: 0 .5rem 2rem rgb(0 0 0 / .42);
 }
 
+body:has(:is(#rent-title, #buyout-title)) .quick-actions[data-after-service-hero="false"] {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 14rem;
+}
+body:has(:is(#rent-title, #buyout-title)) .quick-actions[data-after-service-hero="false"] a[href="/catalog/"] {
+  display: none;
+}
+
 .quick-actions .hero-action { min-height: 2.75rem; padding-inline: .5rem; }
 .quick-actions .hero-action-primary { background-color: #51301c; }
 

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { RepairTable } from "@/components/services/repair-table";
+import { ContactButton } from "@/components/services/contact-button";
 import { ServiceIntro } from "@/components/services/service-intro";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { repairGroups, repairMinimum } from "@/data/repair";
-import { ButtonLink } from "@/components/ui/button";
 import { formatPrice } from "@/lib/format";
-import { site } from "@/lib/site";
+import { locations } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Мастерская электровелосипедов",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const steps = [
   {
     title: "Предварительная оценка",
-    text: "Напишите в Telegram, укажите модель и опишите неисправность. По возможности приложите фото. Сориентируем по стоимости и согласуем время визита.",
+    text: "Свяжитесь с нами, укажите модель и опишите неисправность. По возможности приложите фото. Сориентируем по стоимости и согласуем время визита.",
   },
   {
     title: "Диагностика и цена",
@@ -40,7 +40,6 @@ export default function RepairPage() {
         lead="Диагностика и ремонт электровелосипедов и электромопедов"
         image="/photos/hero/workshop.webp"
         mobileImage="/photos/hero/workshop-mobile.webp"
-        action={{ href: "#repair-work", label: "Смотреть цены" }}
       />
 
       <section id="repair-work" aria-label="Ремонтные работы" className="pt-8 lg:pt-12">
@@ -103,12 +102,18 @@ export default function RepairPage() {
       <section aria-labelledby="repair-shop-title">
         <Container className="flex flex-col items-start gap-5 pb-16 lg:pb-24">
           <SectionHeading id="repair-shop-title" title="Мастерская «Ю-Вело»" />
-          <p className="text-silver">{site.address}. Пн–сб, {site.hoursShort}.</p>
+          <ul className="grid w-full max-w-3xl gap-3 sm:grid-cols-2">
+            {locations.map(({ address }) => (
+              <li key={address} className="rounded-xl border border-graphite-700 bg-graphite-800 p-4 font-medium text-chalk">
+                {address}
+              </li>
+            ))}
+          </ul>
           <p className="max-w-[65ch] text-silver">
             Обслуживаем Wenbox, Liming, Long, Truck, Mingto, Minako, Kugoo и технику других марок,
             включая премиум-класс. Работаем по договору с частными клиентами, компаниями и ИП.
           </p>
-          <ButtonLink href={site.telegram}>Написать в Telegram</ButtonLink>
+          <ContactButton />
         </Container>
       </section>
     </div>

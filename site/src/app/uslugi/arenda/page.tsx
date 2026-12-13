@@ -18,7 +18,6 @@ export default function RentPage() {
         title={<>Аренда<br />электровелосипедов</>}
         image="/photos/hero/fleet.webp"
         mobileImage="/photos/hero/fleet-mobile.webp"
-        action={{ href: "#rent-models", label: "Смотреть модели" }}
       />
 
       <div id="rent-models" className="pt-8 lg:pt-12">

@@ -33,15 +33,22 @@
   text-wrap: balance;
 }
 
-.intro:has(> :global(#rent-title)) {
-  padding-block-end: calc(clamp(2rem, 5vw, 4rem) + 2rem);
-}
-
 .intro > :global(#rent-title) {
   white-space: nowrap;
 }
 
-.intro p { color: var(--color-chalk); }
+.intro p {
+  max-width: 32ch;
+  color: var(--color-chalk);
+  font-size: clamp(1.5rem, 2.65vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.intro:has(> :global(#repair-title)) {
+  padding-block-end: calc(clamp(2rem, 5vw, 4rem) + clamp(.25rem, 3.5rem - 3.4vw, 1.875rem));
+}
 
 @media (max-width: 640px) {
   .hero { min-height: max(21rem, 125vw); }
@@ -54,13 +61,6 @@
   .heroImage { animation: frame-in 900ms var(--ease-out-quint) both; }
   .intro > * { animation: rise 600ms var(--ease-out-quint) both; }
   .intro > :nth-child(2) { animation-delay: 80ms; }
-  .intro > :nth-child(3) { animation: panel-arrive 680ms var(--ease-out-quint) 150ms both; }
-
-  @keyframes panel-arrive {
-    from { opacity: .35; transform: perspective(700px) translateY(16px) rotateX(-27deg) rotateZ(-3deg); }
-    to { opacity: 1; transform: perspective(700px) translateY(0) rotateX(0) rotateZ(0); }
-  }
-
 }
 
 @keyframes frame-in {

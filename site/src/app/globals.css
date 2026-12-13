@@ -1020,3 +1020,8 @@ body { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
   .home-hero { height: auto; min-height: 0; grid-template-rows: auto auto; }
   .home-hero .hero-main { aspect-ratio: 4 / 5; }
 }
+
+@keyframes catalog-in {
+  from { opacity: 0; transform: translateY(-0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}

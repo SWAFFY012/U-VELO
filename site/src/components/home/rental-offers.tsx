@@ -8,7 +8,7 @@ const accessories = [
   { label: "Шлем", image: "helmet" },
   { label: "Багажник", image: "rack" },
   { label: "Терморюкзак", image: "bag" },
-  { label: "Замок", image: "lock" },
+  { label: "Зимние варежки на руль", image: "mitts" },
 ];
 
 export function RentalOffers() {

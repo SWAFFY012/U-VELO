@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const linkClass =
-  "inline-flex min-h-11 items-center text-copper font-semibold transition-colors duration-150 hover:text-amber";
+  "inline-flex min-h-11 items-center text-amber font-semibold transition-colors duration-150 hover:text-chalk";
 
 function ContactCard({
   icon: Icon,
@@ -24,11 +24,11 @@ function ContactCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex gap-3 rounded-3xl border border-copper/25 bg-gradient-to-br from-[#342824] to-graphite-950 p-4 shadow-lg sm:gap-4 lg:p-6">
+    <div className="flex gap-3 rounded-3xl border border-copper/25 bg-gradient-to-br from-[#3a2922] via-[#513124] to-[#723d23] p-4 shadow-lg sm:gap-4 lg:p-6">
       <Icon aria-hidden="true" strokeWidth={1.75} className="size-11 shrink-0 rounded-2xl bg-copper/10 p-2.5 text-copper" />
       <div className="flex min-w-0 flex-col gap-1">
         <dt className="text-base font-bold text-chalk">{label}</dt>
-        <dd className="text-base text-ash lg:text-lg">{children}</dd>
+        <dd className="text-base text-chalk lg:text-lg">{children}</dd>
       </div>
     </div>
   );

@@ -10,6 +10,7 @@ import { PreloaderSketch } from "./preloader";
 import { ButtonLink } from "./ui/button";
 import { LedLine } from "./ui/led-line";
 import { Logo } from "./ui/logo";
+import { CatalogMenu } from "./catalog-menu";
 import { scrollToTop } from "./smooth-scroll";
 
 export function SiteHeader() {
@@ -70,7 +71,7 @@ export function SiteHeader() {
         <div className="preloader__grid" />
         <LedLine full className="absolute inset-x-0 bottom-0" />
       </div>
-      <div className="site-header__row mx-auto flex w-full items-center justify-between gap-6">
+      <div className="site-header__row mx-auto flex w-full items-center justify-between gap-2 xl:gap-4">
         <Link href="/" aria-label={`${site.name} — на главную`} className="site-header__brand shrink-0"
           onClick={(e) => {
             close();
@@ -86,7 +87,9 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Основное меню" className="hidden flex-1 px-6 xl:block 2xl:px-12">
+        <CatalogMenu />
+
+        <nav aria-label="Основное меню" className="hidden flex-1 xl:block">
           <ul className="flex items-center justify-evenly">
             {nav.map((item) => (
               <li key={item.href}>
@@ -94,7 +97,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={cn(
-                    "flex min-h-11 items-center px-3.5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-150",
+                    "flex min-h-11 items-center px-2 text-[0.9375rem] font-medium whitespace-nowrap transition-colors duration-150",
                     isActive(item.href) ? "text-amber" : "text-silver hover:text-chalk",
                   )}
                 >

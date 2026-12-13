@@ -14,18 +14,14 @@ test("каталог выкупа содержит подтверждённый 
   assert.equal(offer?.week, 8050);
   assert.equal(offer?.weeks, 26);
   assert.equal(offer?.batteryLabel, "2 × 60 В / 45 А·ч");
-  assert.equal(buyoutBikes.find((bike) => bike.slug === "wenbox-u7")?.buyout?.week, 7400);
 });
 
-test("Wenbox U7 имеет отдельный тариф выкупа для двух аккумуляторов", () => {
+test("Wenbox U7 — выкуп без АКБ или с одной АКБ на 26 недель", () => {
   const u7 = buyoutBikes.find((bike) => bike.slug === "wenbox-u7");
-  assert.deepEqual(u7 && { ...u7.additionalBuyouts?.[0], requirements: undefined }, {
-    week: 10000,
-    batteryLabel: "2 × 60 В / 55 А·ч",
-    rangeKm: 225,
-    noDeposit: true,
-    requirements: undefined,
-  });
+  assert.equal(u7?.buyout?.weeks, 26);
+  assert.equal(u7?.buyout?.batteryIncluded, false);
+  assert.equal(u7?.buyout?.week, 4900);
+  assert.deepEqual(u7?.additionalBuyouts?.map(o => [o.batteryLabel, o.week]), [["1 × 60 В / 55 А·ч", 7400]]);
 });
 
 test("Strong 350Z предлагает две комплектации с аккумулятором на 26 недель", () => {

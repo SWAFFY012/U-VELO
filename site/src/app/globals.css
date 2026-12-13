@@ -1026,28 +1026,53 @@ body { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  details[open] > .catalog-panel { animation: catalog-in 420ms cubic-bezier(.2,.75,.25,1) both; }
+.catalog-panel {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity .28s ease, transform .28s ease, visibility 0s .28s;
 }
-
-.calc-choice[aria-pressed="true"] {
-  border-color: #ffac54;
-  background-color: #6b3b20;
-  box-shadow: 0 6px 18px rgb(255 138 46 / 24%);
+.catalog-trigger[aria-expanded="true"] + .catalog-panel {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
 }
-.calc-modes .calc-choice[aria-pressed="true"] {
-  color: #271911;
-  background-color: #ffddb6;
-  box-shadow: none;
+.catalog-trigger, .catalog-model, .calc-choice, .booking-contact, .calc-book {
+  transition: color .25s, background-color .25s, border-color .25s, box-shadow .25s, filter .25s;
+}
+.catalog-trigger[aria-expanded="true"] {
+  background-color: rgb(255 138 46 / 19%);
+  box-shadow: inset 0 0 0 1px rgb(255 138 46 / 35%);
+}
+.calc-choice {
+  background-color: rgb(18 17 16 / 40%);
+  color: var(--color-chalk);
+  border: 1px solid var(--color-graphite-600);
+}
+.calc-choice[aria-pressed="true"], .booking-contact, .catalog-model:focus-visible {
+  background-color: var(--color-copper);
+  color: var(--color-graphite-950);
+  border-color: var(--color-copper);
+  box-shadow: 0 4px 16px rgb(255 138 46 / 22%);
+}
+@media (hover: hover) {
+  .calc-choice:hover, .catalog-model:hover {
+    background-color: var(--color-copper);
+    color: var(--color-graphite-950);
+    border-color: var(--color-copper);
+    box-shadow: 0 4px 16px rgb(255 138 46 / 22%);
+  }
 }
 .calc-book {
-  background-color: #ffb35c;
-  box-shadow: 0 0 0 3px rgb(255 138 46 / 26%), 0 0 26px rgb(255 138 46 / 45%);
-  transition-property: transform, box-shadow, color, background-color;
+  color: var(--color-graphite-950);
+  background-color: var(--color-copper);
+  box-shadow: 0 0 22px rgb(255 138 46 / 44%);
 }
-.calc-book:is(:hover, :focus-visible) {
-  box-shadow: 0 0 0 4px rgb(255 177 93 / 45%), 0 0 34px rgb(255 138 46 / 65%);
+.calc-book:is(:hover, :focus-visible), .booking-contact:is(:hover, :focus-visible) {
+  filter: brightness(1.09);
 }
+.booking-contact:is(:hover, :focus-visible) { box-shadow: 0 0 20px rgb(255 138 46 / 44%); }
 
 .marker-highlight {
   position: relative;
@@ -1066,7 +1091,16 @@ body { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
   border-radius: .19em;
   background: linear-gradient(115deg, #ffd18c, var(--color-amber) 45%, var(--color-copper));
   box-shadow: 0 0 .22em rgb(255 180 88 / 33%), 0 0 .6em rgb(255 138 46 / 32%);
+  transform-origin: left center;
   transform: skewX(-8deg);
+}
+@keyframes draw-marker {
+  from { transform: skewX(-8deg) scaleX(0); }
+  to { transform: skewX(-8deg) scaleX(1); }
+}
+@keyframes marker-ink {
+  from { color: var(--color-chalk); }
+  to { color: #111; }
 }
 @keyframes booking-glow {
   0%, 100% {
@@ -1074,13 +1108,21 @@ body { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
     box-shadow: 0 0 0 2px rgb(255 138 46 / 22%), 0 0 17px rgb(255 138 46 / 33%);
   }
   50% {
-    background-color: var(--color-amber);
+    background-color: #ff9c36;
     box-shadow: 0 0 0 4px rgb(255 180 88 / 42%), 0 0 34px rgb(255 138 46 / 58%);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .calc-book:not(:hover, :focus-visible, :active) {
+  html:not([data-skip-intro]) .marker-highlight::before {
+    animation: draw-marker .85s ease-in-out var(--intro-duration) backwards;
+  }
+  html:not([data-skip-intro]) .marker-highlight {
+    animation: marker-ink .25s ease calc(var(--intro-duration) + .36s) backwards;
+  }
+  .calc-book {
     animation: booking-glow 2.5s ease-in-out infinite;
   }
 }
-.calc-book:active { transform: none; scale: none; }
+@media (prefers-reduced-motion: reduce) {
+  .catalog-panel { transition: none; }
+}

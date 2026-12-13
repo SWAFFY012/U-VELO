@@ -4,7 +4,7 @@ import Link from "next/link";
 import { setFillOrigin } from "./origin-fill";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "ghost" | "flat";
 type Size = "md" | "lg";
 
 const base =
@@ -16,6 +16,7 @@ const variants: Record<Variant, string> = {
   primary: "origin-fill origin-fill-primary bg-copper text-graphite-900",
   secondary:
     "origin-fill border border-graphite-600 bg-transparent text-chalk hover:border-copper",
+  flat: "active:scale-none",
   ghost: "text-chalk hover:text-amber",
 };
 

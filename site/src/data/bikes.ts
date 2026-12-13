@@ -125,15 +125,13 @@ export const bikes: Bike[] = [
     slug: "wenbox-u7",
     name: "Wenbox U7",
     summary: "Аренда с выкупом: фиксированный платёж раз в неделю на 26 недель. После всех платежей велосипед становится вашим.",
-    color: "Один или два аккумулятора",
+    color: "Без АКБ или с одной АКБ",
     specs: { rangeKm: null, batteryAh: null, voltage: null, maxSpeedKmh: 80, motorW: 2000, loadKg: null },
     rent: { offered: false, day: null, week: null, month: null, deposit: null },
-    buyout: { week: 7400, weeks: 26, batteryIncluded: true, batteryLabel: "1 × 60 В / 55 А·ч", rangeKm: 115, requirements: [] },
-    additionalBuyouts: [{ week: 10000, batteryLabel: "2 × 60 В / 55 А·ч", rangeKm: 225, noDeposit: true, requirements: [
+    buyout: { week: 4900, weeks: 26, batteryIncluded: false, batteryLabel: "Без аккумулятора", requirements: [] },
+    additionalBuyouts: [{ week: 7400, batteryLabel: "1 × 60 В / 55 А·ч", rangeKm: 110, requirements: [
       "Паспорт РФ с регистрацией в Санкт-Петербурге",
       "Гражданство РФ",
-      "Отсутствие исполнительных производств и задолженностей у ФССП",
-      "Отсутствие в чёрных списках продавца",
     ] }],
     photos: [
       photo("u7-06", "Wenbox U7, вид сбоку слева"),

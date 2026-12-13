@@ -142,7 +142,7 @@ export function Earnings() {
                 <Metric label="Аренда за неделю" value={rent} />
               </div>
               <Metric label="Останется после аренды" value={net} featured />
-              {mode === "buyout" ? <p className="text-sm">Wenbox U7 доступен в аренду с выкупом. Выберите комплектацию, чтобы забронировать.</p>
+              {mode === "buyout" ? <p className="text-sm">Эта модель доступна в аренду с выкупом. Выберите комплектацию, чтобы забронировать.</p>
                 : revenue == null && <p className="text-sm">Введите доход за час для расчёта.</p>}
               {mode === "rent" && <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-copper/35 bg-graphite-950/30 p-4">
                 <strong className="nums text-4xl font-black text-copper [text-shadow:0_0_18px_#ff8a2e50]"><Ticker value={ratio} ratio /></strong>

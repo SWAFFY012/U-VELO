@@ -50,6 +50,9 @@ const strongBase = { week: 4900, batteryLabel: "Без аккумулятора"
 const strongWithOneBattery = { week: 6700, batteryLabel: "С одним аккумулятором" };
 const strongWithTwoBatteries = { week: 7400, batteryLabel: "С двумя аккумуляторами" };
 
+const u7Base = { week: 4900, batteryLabel: "Без аккумулятора" };
+const u7WithBattery = { week: 7400, batteryLabel: "1 × 60 В / 55 А·ч" };
+
 export const bikes: Bike[] = [
   {
     slug: "wenbox-u2",
@@ -141,17 +144,17 @@ export const bikes: Bike[] = [
     slug: "wenbox-u7",
     name: "Wenbox U7",
     manufacturer: "Wenbox",
-    tagline: "Байк для доставки с выкупом",
-    description: "Подходит курьерам, которые хотят со временем оставить байк себе. Можно оформить версию без батареи или взять комплект с одной АКБ. Платёж вносится раз в неделю, после всех платежей байк переходит в собственность.",
+    tagline: "Байк для доставки с выбором аккумулятора",
+    description: "Доступен в аренду без батареи или с одной АКБ 60 В / 55 А·ч. При оформлении выкупа велосипед переходит в собственность после 26 еженедельных платежей.",
     advantages: ["Выбор комплектации с АКБ или без неё", "До 110 км с АКБ 60 В · 55 А·ч", "Фиксированный недельный платёж"],
-    summary: "Аренда с выкупом: фиксированный платёж раз в неделю на 26 недель. После всех платежей велосипед становится вашим.",
+    summary: "Электровелосипед для доставки. Доступен без аккумулятора или с одной АКБ 60 В / 55 А·ч.",
     color: "Без АКБ или с одной АКБ",
     batteryNote: "Без АКБ или 60 В / 55 А·ч",
     specNote: "До 110 км с аккумулятором 60 В / 55 А·ч по данным объявления. Без АКБ батарея в комплект не входит.",
     specs: { rangeKm: null, batteryAh: null, voltage: null, maxSpeedKmh: 80, motorW: 2000, loadKg: null },
-    rent: { offered: false, day: null, week: null, month: null, deposit: null },
-    buyout: { week: 4900, weeks: 26, batteryIncluded: false, batteryLabel: "Без аккумулятора", requirements: [] },
-    additionalBuyouts: [{ week: 7400, batteryLabel: "1 × 60 В / 55 А·ч", rangeKm: 110, requirements: [
+    rent: { offered: true, day: null, week: u7Base.week, month: null, deposit: null, weeklyPackages: [u7Base, u7WithBattery] },
+    buyout: { ...u7Base, weeks: 26, batteryIncluded: false, requirements: [] },
+    additionalBuyouts: [{ ...u7WithBattery, rangeKm: 110, requirements: [
       "Паспорт РФ с регистрацией в Санкт-Петербурге",
       "Гражданство РФ",
     ] }],

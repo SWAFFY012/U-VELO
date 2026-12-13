@@ -33,7 +33,7 @@ export interface Bike {
   batteryNote?: string;
   specNote?: string;
   rent: { offered: boolean; day: number | null; week: number | null; month: number | null; deposit: number | null; weeklyPackages?: { week: number; batteryLabel: string }[] };
-  buyout?: { week: number; weeks: number; batteryIncluded: boolean; batteryLabel?: string; rangeKm?: number; requirements: string[] };
+  buyout?: { week: number; weeks: number; batteryIncluded: boolean; batteryLabel?: string; rangeKm?: number; motorW?: number; requirements: string[] };
   additionalBuyouts?: { week: number; batteryLabel: string; rangeKm?: number; noDeposit?: boolean; requirements?: string[] }[];
   photos: BikePhoto[];
 }
@@ -95,6 +95,7 @@ export const bikes: Bike[] = [
       batteryIncluded: true,
       batteryLabel: "2 × 60 В / 45 А·ч",
       rangeKm: 160,
+      motorW: 1500,
       requirements: [],
     },
     photos: [

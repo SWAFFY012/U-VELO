@@ -1,4 +1,4 @@
-import { BatteryCharging, Check, Gauge, Route } from "lucide-react";
+import { BatteryCharging, Check, Gauge, Route, Zap } from "lucide-react";
 import { notFound } from "next/navigation";
 import { bikes, bikeBySlug, bikeSpecRows } from "@/data/bikes";
 import { BikeGallery } from "@/components/services/bike-gallery";
@@ -25,12 +25,19 @@ export default async function ModelPage({ params }: Props) {
   const specs = bikeSpecRows(bike);
   const range = specs.find(row => row.label === "Запас хода")?.value;
   const batteryRange = bike.additionalBuyouts?.find(offer => offer.rangeKm != null)?.rangeKm;
+  const motor = specs.find(row => row.label === "Мотор")?.value;
+  const buyoutMotor = bike.buyout?.motorW;
   const primarySpecs = [
     { icon: Route, label: "Запас хода", value: range ?? (batteryRange == null ? null : `до ${batteryRange} км с АКБ`) },
     { icon: BatteryCharging, label: "Аккумулятор", value: specs.find(row => row.label === "Аккумулятор")?.value },
     { icon: Gauge, label: "Максимальная скорость", value: specs.find(row => row.label === "Скорость")?.value },
+    {
+      icon: Zap,
+      label: motor == null && buyoutMotor != null ? "Мотор в версии под выкуп" : "Мотор",
+      value: motor ?? (buyoutMotor == null ? null : `${buyoutMotor.toLocaleString("ru-RU")} Вт`),
+    },
   ];
-  const remainingSpecs = specs.filter(row => row.label === "Мотор" || row.label === "Нагрузка");
+  const remainingSpecs = specs.filter(row => row.label === "Нагрузка");
 
   return <>
     <Container className="space-y-12 pt-28 pb-12">
@@ -51,7 +58,7 @@ export default async function ModelPage({ params }: Props) {
       </div>
       <section aria-labelledby="spec-title" className="space-y-4">
         <h2 id="spec-title" className="h2">Характеристики</h2>
-        <dl className="grid gap-3 sm:grid-cols-3">
+        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {primarySpecs.map(({ icon: Icon, label, value }) => <div key={label} className="earnings-glass rounded-2xl p-5">
             <Icon aria-hidden className="mb-3 text-copper" size={27} />
             <dt className="text-sm font-bold text-silver">{label}</dt>
@@ -63,7 +70,6 @@ export default async function ModelPage({ params }: Props) {
             <dt className="text-silver">{label}</dt><dd className="font-bold">{value}</dd>
           </div>)}
         </dl>}
-        {bike.specNote && <p className="text-silver">{bike.specNote}</p>}
       </section>
       <section aria-labelledby="other-title" className="space-y-5">
         <h2 id="other-title" className="h2">Другие модели электровелосипедов</h2>

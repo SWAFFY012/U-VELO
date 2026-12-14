@@ -26,7 +26,7 @@ export function ModelBooking({ bike }: { bike: Bike }) {
       {mode === "buyout" && <p className="mt-1 text-sm">{term}</p>}
     </div>
     <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-2 sm:gap-3">
-      <Button className="calc-book model-book min-h-14 whitespace-normal px-2 text-center sm:px-4" onClick={() => dialog.current?.showModal()}>
+      <Button className="calc-book min-h-14 whitespace-normal px-2 text-center sm:px-4" onClick={() => dialog.current?.showModal()}>
         {mode === "rent" ? "Арендовать сейчас" : "Оформить выкуп"} <span aria-hidden="true">→</span>
       </Button>
       <ButtonLink variant="secondary" href={site.phoneHref} className="min-h-14 gap-1 px-2 hover:border-copper sm:px-4">

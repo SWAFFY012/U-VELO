@@ -17,7 +17,7 @@ export default function HomePage() {
         </picture>
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#292220] via-transparent to-transparent" />
         <Container className="max-w-[1540px]">
-          <h1 id="home-title" className="font-display text-[clamp(.95rem,6.05vw,5.5rem)] max-sm:text-[7.3vw] leading-[1.08] font-extrabold drop-shadow-[0_2px_12px_#21140e]">
+          <h1 id="home-title" className="font-display text-[clamp(.95rem,6.05vw,5.5rem)] max-sm:text-[8.4vw] leading-[1.08] font-extrabold drop-shadow-[0_2px_12px_#21140e]">
             <span className="block sm:whitespace-nowrap">Аренда электровелосипедов</span>
             <MarkerHighlight highlight="для курьеров" className="mt-2" />
           </h1>

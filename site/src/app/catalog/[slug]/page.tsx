@@ -27,15 +27,16 @@ export default async function ModelPage({ params }: Props) {
   const batteryRange = bike.additionalBuyouts?.find(offer => offer.rangeKm != null)?.rangeKm;
   const motor = specs.find(row => row.label === "Мотор")?.value;
   const buyoutMotor = bike.buyout?.motorW;
+  const hasMotorPower = motor != null || buyoutMotor != null;
   const primarySpecs = [
     { icon: Route, label: "Запас хода", value: range ?? (batteryRange == null ? null : `до ${batteryRange} км с АКБ`) },
     { icon: BatteryCharging, label: "Аккумулятор", value: specs.find(row => row.label === "Аккумулятор")?.value },
     { icon: Gauge, label: "Максимальная скорость", value: specs.find(row => row.label === "Скорость")?.value },
-    {
+    ...(hasMotorPower ? [{
       icon: Zap,
       label: motor == null && buyoutMotor != null ? "Мотор в версии под выкуп" : "Мотор",
       value: motor ?? (buyoutMotor == null ? null : `${buyoutMotor.toLocaleString("ru-RU")} Вт`),
-    },
+    }] : []),
   ];
   const remainingSpecs = specs.filter(row => row.label === "Нагрузка");
 
@@ -58,7 +59,7 @@ export default async function ModelPage({ params }: Props) {
       </div>
       <section aria-labelledby="spec-title" className="space-y-4">
         <h2 id="spec-title" className="h2">Характеристики</h2>
-        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className={hasMotorPower ? "grid gap-3 sm:grid-cols-2 lg:grid-cols-4" : "grid gap-3 sm:grid-cols-3"}>
           {primarySpecs.map(({ icon: Icon, label, value }) => <div key={label} className="earnings-glass rounded-2xl p-5">
             <Icon aria-hidden className="mb-3 text-copper" size={27} />
             <dt className="text-sm font-bold text-silver">{label}</dt>

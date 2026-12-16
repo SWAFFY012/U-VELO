@@ -6,17 +6,17 @@ import type { Bike, BikePhoto } from "@/data/bikes";
 import { formatPrice } from "@/lib/format";
 import { ContactActions, ContactDialog } from "./contact-dialog";
 
-export function BookingDialog({ dialogRef, bike, photo = bike.photos[0], mode, batteryLabel, total, term }: {
+export function BookingDialog({ dialogRef, bike, photo = bike.photos[0], mode, batteryLabel, weekly, term }: {
   dialogRef: Ref<HTMLDialogElement>;
   bike: Bike;
   photo?: BikePhoto;
   mode: "rent" | "buyout";
   batteryLabel: string;
-  total: number | null | undefined;
+  weekly: number | null | undefined;
   term: string;
 }) {
   const service = mode === "rent" ? "Аренда" : "Выкуп";
-  const message = `Здравствуйте! Хочу забронировать ${bike.name}. ${service}, ${batteryLabel}, ${total == null ? "уточнить цену" : formatPrice(total)} ${term}.`;
+  const message = `Здравствуйте! Хочу забронировать ${bike.name}. ${service}, ${batteryLabel}, ${weekly == null ? "уточнить цену" : formatPrice(weekly)} ${term}.`;
   return (
     <ContactDialog dialogRef={dialogRef} title="Бронь байка">
       <div className="grid gap-4 md:grid-cols-2 md:items-start md:gap-7">
@@ -26,9 +26,8 @@ export function BookingDialog({ dialogRef, bike, photo = bike.photos[0], mode, b
           <p className="text-3xl font-extrabold">{bike.name}</p>
           <p className="mt-1 text-ash">{bike.summary}</p>
           <p className="mt-3 font-bold">{mode === "rent" ? "Аренда" : "Выкуп"} · {batteryLabel}</p>
-          {mode === "buyout" && <p className="mt-4 text-sm font-bold">Общая цена выкупа</p>}
-          <p className="mt-2 text-5xl font-black tracking-tight text-amber sm:text-6xl">{total == null ? "Уточнить цену" : formatPrice(total)}</p>
-          <p className="mb-4">{term}</p>
+          <p className="mt-2 text-5xl font-black tracking-tight text-amber sm:text-6xl">{weekly == null ? "Уточнить цену" : formatPrice(weekly)}</p>
+          <p className="mb-4 text-xl font-bold text-amber">{term}</p>
           <div className="grid gap-3 min-[460px]:grid-cols-2 md:max-lg:grid-cols-1">
             <ContactActions message={message} />
           </div>

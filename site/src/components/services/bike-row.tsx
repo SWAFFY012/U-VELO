@@ -12,23 +12,20 @@ function BuyoutPrices({ bike }: { bike: Bike }) {
   if (!offer) return null;
 
   const packages = [
-    { ...offer, batteryLabel: offer.batteryLabel ?? "Без аккумулятора", noDeposit: false },
+    { ...offer, batteryLabel: offer.batteryLabel ?? "Без аккумулятора" },
     ...(bike.additionalBuyouts ?? []),
   ];
 
   return (
     <div className="grid gap-3">
-      <p className="text-sm font-semibold text-silver">Полная стоимость выкупа</p>
+      <p className="text-sm font-semibold text-silver">График платежей</p>
       <ul className="divide-y divide-graphite-700 border-y border-graphite-700">
         {packages.map((item) => (
           <li key={item.batteryLabel} className="space-y-1.5 py-3">
             <p className="font-semibold text-chalk">{item.batteryLabel}</p>
             {item.rangeKm && <p className="text-sm text-silver">Запас хода до {item.rangeKm} км</p>}
             <p className="nums font-display text-4xl font-bold tracking-tight text-copper sm:text-5xl">
-              {formatPrice(item.week * offer.weeks)}
-            </p>
-            <p className="text-silver">
-              <strong className="text-chalk">{formatPrice(item.week)} в неделю</strong> · {offer.weeks} недель
+              {formatPrice(item.week)} <span className="inline-block text-2xl">× {offer.weeks} недель</span>
             </p>
             {(item.noDeposit || !!item.requirements?.length) && (
               <details className={styles.terms}>

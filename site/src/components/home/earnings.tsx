@@ -2,7 +2,7 @@
 
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { bikes, bikePackages } from "@/data/bikes";
+import { rentBikes, bikePackages } from "@/data/bikes";
 import { formatPrice } from "@/lib/format";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
@@ -68,17 +68,15 @@ export function Earnings() {
   const picker = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const bike = bikes[model];
-  const mode = bike.rent.offered ? "rent" : "buyout";
-  const packages = bikePackages(bike, mode);
+  const bike = rentBikes[model];
+  const packages = bikePackages(bike, "rent");
   const selected = packages[packageIndex];
-  const rent = mode === "rent" ? selected?.week ?? null : null;
+  const rent = selected?.week ?? null;
   const hourly = Number(rate);
   const gross = hours * days * hourly;
   const revenue = rate !== "" && hourly >= 0 && Number.isFinite(gross) ? gross : null;
   const net = revenue == null || rent == null ? null : revenue - rent;
   const ratio = revenue != null && rent != null && rent > 0 ? revenue / rent : null;
-  const weeks = bike.buyout?.weeks ?? 0;
 
   useEffect(() => {
     if (!open) return;
@@ -115,14 +113,14 @@ export function Earnings() {
                 {bike.name}<ChevronDown aria-hidden size={18} className={open ? "rotate-180" : ""} />
               </button>
               <div id="earnings-models" inert={!open} data-open={open} className="earnings-menu earnings-glass absolute inset-x-0 top-[calc(100%+.4rem)] z-10 grid gap-1 rounded-2xl p-2">
-                {bikes.map((item, index) => <button key={item.slug} type="button" aria-pressed={model === index}
+                {rentBikes.map((item, index) => <button key={item.slug} type="button" aria-pressed={model === index}
                   className="min-h-12 rounded-xl px-3 text-left font-bold hover:bg-copper/25 aria-pressed:bg-copper/25"
                   onClick={() => {
                     setModel(index);
                     setPackageIndex(0);
                     setOpen(false);
                     trigger.current?.focus();
-                  }}>{item.name}{!item.rent.offered && <span className="ml-2 text-sm font-normal">· под выкуп</span>}</button>)}
+                  }}>{item.name}</button>)}
               </div>
             </div>
             <fieldset key={bike.slug} className="min-w-0 motion-safe:animate-[catalog-in_.24s_ease-out]">
@@ -142,12 +140,11 @@ export function Earnings() {
                 <Metric label="Аренда за неделю" value={rent} />
               </div>
               <Metric label="Останется после аренды" value={net} featured />
-              {mode === "buyout" ? <p className="text-sm">Эта модель доступна в аренду с выкупом. Выберите комплектацию, чтобы забронировать.</p>
-                : revenue == null && <p className="text-sm">Введите доход за час для расчёта.</p>}
-              {mode === "rent" && <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-copper/35 bg-graphite-950/30 p-4">
+              {revenue == null && <p className="text-sm">Введите доход за час для расчёта.</p>}
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-copper/35 bg-graphite-950/30 p-4">
                 <strong className="nums text-4xl font-black text-copper [text-shadow:0_0_18px_#ff8a2e50]"><Ticker value={ratio} ratio /></strong>
                 <span className="text-sm">Заработок относительно стоимости аренды</span>
-              </div>}
+              </div>
               <p className="text-sm text-silver">Без учёта налогов и прочих расходов</p>
             </div>
             <Button className="calc-book mt-auto min-h-14 w-full whitespace-normal text-lg" onClick={() => dialog.current?.showModal()}>
@@ -155,9 +152,8 @@ export function Earnings() {
             </Button>
           </div>
         </div>
-        <BookingDialog dialogRef={dialog} bike={bike} mode={mode} batteryLabel={selected?.batteryLabel ?? ""}
-          total={mode === "rent" ? rent : selected?.week == null ? null : selected.week * weeks}
-          term={mode === "rent" ? "за 7 дней" : selected?.week == null ? "" : `${formatPrice(selected.week)} × ${weeks} недель`} />
+        <BookingDialog dialogRef={dialog} bike={bike} mode="rent" batteryLabel={selected?.batteryLabel ?? ""}
+          weekly={rent} term="за 7 дней" />
       </Container>
     </section>
   );

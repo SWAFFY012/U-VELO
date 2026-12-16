@@ -14,7 +14,7 @@ export function ModelCards({ models, related = false }: { models: Bike[]; relate
           {related && <>
             <p className="font-bold">{bike.rent.week != null
               ? `${bike.rent.weeklyPackages && bike.rent.weeklyPackages.length > 1 ? "От " : ""}${formatPrice(bike.rent.week)} / нед.`
-              : bike.buyout ? "Аренда с выкупом" : "Уточнить стоимость аренды"}</p>
+              : bike.buyout ? `Выкуп от ${formatPrice(bike.buyout.week)} × ${bike.buyout.weeks} недель` : "Уточнить стоимость аренды"}</p>
             <span className="inline-flex min-h-11 items-center rounded-lg border border-copper/35 px-4 font-bold text-amber">Подробнее →</span>
           </>}
         </div>

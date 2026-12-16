@@ -21,7 +21,7 @@ const advantages: { icon: LucideIcon; title: string; text: string }[] = [
     title: "Техническая поддержка",
     text: "Помогаем с техническими вопросами во время аренды.",
   },
-  { icon: HandCoins, title: "Выкуп на 26 недель", text: "Strong 350Z (U7 Pro) — от 4 900 ₽ в неделю. Wenbox U7 без АКБ — 4 900 ₽ в неделю, с одной АКБ — 7 400 ₽ в неделю. Срок выкупа — 26 недель." },
+  { icon: HandCoins, title: "Выкуп на 26 недель", text: "U2 и U2 Pro можно арендовать или выкупить. U7 и Strong 350Z доступны только под выкуп от 7 350 ₽ × 26 недель." },
   { icon: Wrench, title: "Проверка перед выдачей", text: "Выдаём подготовленную технику и проверяем электровелосипед перед каждой арендой." },
 ];
 
@@ -91,12 +91,12 @@ export function Models() {
                       {bike.rent.week !== null
                         ? `${bike.rent.weeklyPackages ? "от " : ""}${formatPrice(bike.rent.week)} / 7 дней`
                         : bike.buyout
-                          ? `${bike.additionalBuyouts?.length ? "от " : ""}${formatPrice(bike.buyout.week)} / неделю выкупа`
+                          ? `${bike.additionalBuyouts?.length ? "от " : ""}${formatPrice(bike.buyout.week)} × ${bike.buyout.weeks} недель`
                           : null}
                     </p>}
                     <div>
-                      <ButtonLink href={bike.buyout ? "/uslugi/pokupka" : bike.rent.offered ? "/uslugi/arenda" : "/kontakty"} variant="secondary" size="lg" className="w-full sm:w-auto">
-                        {bike.buyout ? "Условия выкупа" : bike.rent.offered ? "Условия аренды" : "Уточнить условия"}
+                      <ButtonLink href={bike.rent.offered ? "/uslugi/arenda" : bike.buyout ? "/uslugi/pokupka" : "/kontakty"} variant="secondary" size="lg" className="w-full sm:w-auto">
+                        {bike.rent.offered ? "Условия аренды" : bike.buyout ? "Условия выкупа" : "Уточнить условия"}
                       </ButtonLink>
                     </div>
                   </div>

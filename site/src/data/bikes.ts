@@ -1,5 +1,5 @@
 /**
- * Подтверждённые сведения из скриншотов объявлений Авито, переданных в ноябре 2026 года.
+ * Тарифы обновлены 16 декабря 2026 года. Характеристики из скриншотов объявлений Авито, переданных в ноябре 2026 года.
  * null означает, что значение не опубликовано, а не нулевую цену или характеристику.
  * Расхождения и неподтверждённые параметры — в docs/avito-data.md.
  */
@@ -32,8 +32,8 @@ export interface Bike {
   };
   batteryNote?: string;
   specNote?: string;
-  rent: { offered: boolean; day: number | null; week: number | null; month: number | null; deposit: number | null; weeklyPackages?: { week: number; batteryLabel: string }[] };
-  buyout?: { week: number; weeks: number; batteryIncluded: boolean; batteryLabel?: string; rangeKm?: number; motorW?: number; requirements: string[] };
+  rent: { offered: boolean; week: number | null; deposit: number | null; weeklyPackages?: { week: number; batteryLabel: string }[] };
+  buyout?: { week: number; weeks: number; batteryIncluded: boolean; batteryLabel?: string; rangeKm?: number; motorW?: number; requirements: string[]; noDeposit?: boolean };
   additionalBuyouts?: { week: number; batteryLabel: string; rangeKm?: number; noDeposit?: boolean; requirements?: string[] }[];
   photos: BikePhoto[];
 }
@@ -46,12 +46,22 @@ const photo = (file: string, alt: string, caption?: string): BikePhoto => ({
   caption,
 });
 
-const strongBase = { week: 4900, batteryLabel: "Без аккумулятора" };
-const strongWithOneBattery = { week: 6700, batteryLabel: "С одним аккумулятором" };
-const strongWithTwoBatteries = { week: 7400, batteryLabel: "С двумя аккумуляторами" };
+function tariffs(ah: 45 | 55, buy: [number, number], rent?: [number, number]) {
+  const pack = (count: number, week: number) => ({
+    week, batteryLabel: `${count} АКБ · 60 В / ${ah} А·ч`,
+  });
+  return {
+    rent: {
+      offered: !!rent, week: rent?.[0] ?? null, deposit: null,
+      weeklyPackages: rent && [pack(1, rent[0]), pack(2, rent[1])],
+    },
+    buyout: { ...pack(1, buy[0]), weeks: 26, batteryIncluded: true, requirements: [] as string[] },
+    additionalBuyouts: [pack(2, buy[1])],
+  };
+}
 
-const u7Base = { week: 4900, batteryLabel: "Без аккумулятора" };
-const u7WithBattery = { week: 7400, batteryLabel: "1 × 60 В / 55 А·ч" };
+const pro = tariffs(55, [7000, 9800], [5600, 7000]);
+const buyoutOnly = tariffs(55, [7350, 10150]);
 
 export const bikes: Bike[] = [
   {
@@ -64,8 +74,8 @@ export const bikes: Bike[] = [
     summary: "Рабочая лошадка для доставки: багажник, дисковые тормоза, яркая фара.",
     color: "Чёрный с оранжевым",
     specs: { rangeKm: 80, batteryAh: 45, voltage: 60, maxSpeedKmh: 60, motorW: null, loadKg: null },
-    specNote: "Модель 2026 года. В описаниях указано до 80 км с одной АКБ и до 160 км с двумя АКБ 60 В / 45 А·ч. Комплектацию с двумя АКБ уточняйте при обращении.",
-    rent: { offered: true, day: 850, week: 4900, month: 18000, deposit: null },
+    specNote: "Модель 2026 года. В описаниях указано до 80 км с одной АКБ и до 160 км с двумя АКБ 60 В / 45 А·ч.",
+    ...tariffs(45, [6300, 7700], [4900, 6300]),
     photos: [
       photo("r5-01", "Wenbox U2, вид спереди", "Wenbox U2"),
       photo("r5-02", "Wenbox U2, вид сбоку"),
@@ -86,18 +96,9 @@ export const bikes: Bike[] = [
     advantages: ["Широкое сиденье со спинкой", "Задняя амортизация на неровной дороге", "Дополнительный багажник"],
     summary: "Широкое сиденье со спинкой и мягкая подвеска: удобно весь день в седле.",
     color: "Зелёный с оранжевым",
-    specs: { rangeKm: 80, batteryAh: 45, voltage: 60, maxSpeedKmh: 60, motorW: null, loadKg: null },
-    specNote: "Модель 2026 года с двойным сиденьем. Заявленный пробег с одной АКБ — до 80 км. В версии под выкуп с двумя АКБ 60 В / 45 А·ч — до 160 км. Для этой версии в объявлении указаны двигатель 1 500 Вт и вес 77,7 кг.",
-    rent: { offered: true, day: 850, week: 4900, month: 18000, deposit: null },
-    buyout: {
-      week: 8050,
-      weeks: 26,
-      batteryIncluded: true,
-      batteryLabel: "2 × 60 В / 45 А·ч",
-      rangeKm: 160,
-      motorW: 1500,
-      requirements: [],
-    },
+    specs: { rangeKm: 80, batteryAh: 55, voltage: 60, maxSpeedKmh: 60, motorW: null, loadKg: null },
+    ...pro,
+    buyout: { ...pro.buyout, motorW: 1500 },
     photos: [
       photo("u2pro-01", "Wenbox U2 Pro, вид спереди", "Wenbox U2 Pro"),
       photo("u2pro-02", "Wenbox U2 Pro на дорожке, вид спереди"),
@@ -117,19 +118,15 @@ export const bikes: Bike[] = [
     name: "Strong 350Z (U7 Pro)",
     manufacturer: "Strong",
     tagline: "Широкие колёса и выбор комплектации",
-    description: "Модель для доставки с широкими колёсами и дисковыми тормозами. Можно взять байк под свой аккумулятор или арендовать комплектацию с одной или двумя батареями под свой график.",
-    advantages: ["Комплектации без АКБ, с одной или двумя АКБ", "Широкие колёса", "Дисковые тормоза"],
+    description: "Модель для доставки с широкими колёсами и дисковыми тормозами. Только под выкуп с одной или двумя АКБ 60 В / 55 А·ч.",
+    advantages: ["Одна или две АКБ", "Широкие колёса", "Дисковые тормоза"],
     summary: "Электровелосипед для доставки: мотор 2 000 Вт, дисковые тормоза и широкие колёса.",
     color: "Синий с оранжевым",
     specs: { rangeKm: 110, batteryAh: null, voltage: null, maxSpeedKmh: 80, motorW: 2000, loadKg: null },
-    batteryNote: "0, 1 или 2 АКБ",
+    batteryNote: "1 или 2 АКБ · 60 В / 55 А·ч",
     specNote: "Запас хода 90–110 км и скорость до 60–80 км/ч заявлены продавцом. Дальность зависит от комплектации.",
-    rent: { offered: true, day: null, week: strongBase.week, month: null, deposit: null, weeklyPackages: [strongBase, strongWithOneBattery, strongWithTwoBatteries] },
-    buyout: { ...strongBase, weeks: 26, batteryIncluded: false, requirements: ["Паспорт РФ и гражданство Российской Федерации", "Отсутствие исполнительных производств и задолженностей у ФССП", "Отсутствие в чёрных списках продавца"] },
-    additionalBuyouts: [
-      { ...strongWithOneBattery, rangeKm: 90, noDeposit: true },
-      strongWithTwoBatteries,
-    ],
+    ...buyoutOnly,
+    buyout: { ...buyoutOnly.buyout, rangeKm: 90, noDeposit: true, requirements: ["Паспорт РФ и гражданство Российской Федерации", "Отсутствие исполнительных производств и задолженностей у ФССП", "Отсутствие в чёрных списках продавца"] },
     photos: [
       photo("gs350-01", "Strong 350Z, вид спереди", "Strong 350Z"),
       photo("gs350-02", "Strong 350Z, вид сбоку"),
@@ -146,19 +143,15 @@ export const bikes: Bike[] = [
     name: "Wenbox U7",
     manufacturer: "Wenbox",
     tagline: "Байк для доставки с выбором аккумулятора",
-    description: "Доступен в аренду без батареи или с одной АКБ 60 В / 55 А·ч. При оформлении выкупа велосипед переходит в собственность после 26 еженедельных платежей.",
-    advantages: ["Выбор комплектации с АКБ или без неё", "До 110 км с АКБ 60 В · 55 А·ч", "Фиксированный недельный платёж"],
-    summary: "Электровелосипед для доставки. Доступен без аккумулятора или с одной АКБ 60 В / 55 А·ч.",
-    color: "Без АКБ или с одной АКБ",
-    batteryNote: "Без АКБ или 60 В / 55 А·ч",
-    specNote: "До 110 км с аккумулятором 60 В / 55 А·ч по данным объявления. Без АКБ батарея в комплект не входит.",
+    description: "Только под выкуп с одной или двумя АКБ 60 В / 55 А·ч. При оформлении выкупа велосипед переходит в собственность после 26 еженедельных платежей.",
+    advantages: ["Одна или две АКБ", "До 110 км с АКБ 60 В · 55 А·ч", "Фиксированный недельный платёж"],
+    summary: "Электровелосипед для доставки. Только под выкуп с одной или двумя АКБ 60 В / 55 А·ч.",
+    color: "1 или 2 АКБ",
+    batteryNote: "1 или 2 АКБ · 60 В / 55 А·ч",
+    specNote: "До 110 км с аккумулятором 60 В / 55 А·ч по данным объявления.",
     specs: { rangeKm: null, batteryAh: null, voltage: null, maxSpeedKmh: 80, motorW: 2000, loadKg: null },
-    rent: { offered: true, day: null, week: u7Base.week, month: null, deposit: null, weeklyPackages: [u7Base, u7WithBattery] },
-    buyout: { ...u7Base, weeks: 26, batteryIncluded: false, requirements: [] },
-    additionalBuyouts: [{ ...u7WithBattery, rangeKm: 110, requirements: [
-      "Паспорт РФ с регистрацией в Санкт-Петербурге",
-      "Гражданство РФ",
-    ] }],
+    ...buyoutOnly,
+    buyout: { ...buyoutOnly.buyout, rangeKm: 110, requirements: ["Паспорт РФ с регистрацией в Санкт-Петербурге", "Гражданство РФ"] },
     photos: [
       photo("u7-06", "Wenbox U7, вид сбоку слева"),
       photo("u7-01", "Wenbox U7, вид спереди сбоку", "Wenbox U7"),

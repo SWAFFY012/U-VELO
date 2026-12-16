@@ -14,28 +14,20 @@ export function BikeCalculator() {
   const [mode, setMode] = useState<"rent" | "buyout">("rent");
   const [slug, setSlug] = useState("");
   const [packageIndex, setPackageIndex] = useState(0);
-  const [period, setPeriod] = useState("week");
   const dialog = useRef<HTMLDialogElement>(null);
   const models = mode === "rent" ? rentBikes : buyoutBikes;
   const bike = models.find((model) => model.slug === slug) ?? models[0];
   const buyout = bike.buyout;
   const packages = bikePackages(bike, mode);
   const selected = packages[packageIndex];
-  const periods = [
-    { id: "day", label: "1 день", price: bike.rent.day },
-    { id: "week", label: "7 дней", price: selected?.week },
-    { id: "month", label: "30 дней", price: bike.rent.month },
-  ].filter((option) => option.price != null);
-  const price = mode === "buyout" ? selected?.week : periods.find((option) => option.id === period)?.price;
+  const price = selected?.week;
   const photo = bike.photos.find((item) => item.alt.includes("вид сбоку")) ?? bike.photos[0];
 
   function resetOptions() {
     setPackageIndex(0);
-    setPeriod("week");
   }
 
-  const total = mode === "buyout" && buyout && price != null ? price * buyout.weeks : price;
-  const term = mode === "buyout" && buyout && price != null ? `${formatPrice(price)} × ${buyout.weeks} недель` : `за ${periods.find(option => option.id === period)?.label}`;
+  const term = mode === "buyout" && buyout ? `× ${buyout.weeks} недель` : "за 7 дней";
 
   useEffect(() => {
     function selectFromCatalog() {
@@ -60,7 +52,7 @@ export function BikeCalculator() {
     return packages.map((option, index) => (
       <Button variant="flat" key={option.batteryLabel} className={choice} aria-pressed={packageIndex === index}
         onClick={() => setPackageIndex(index)}><span>{option.batteryLabel}</span>{option.week != null && (
-          <span className="text-xs font-bold opacity-80">{formatPrice(option.week)}/нед.</span>
+          <span className="text-xs font-bold opacity-80">{formatPrice(option.week)}{mode === "buyout" ? ` ${term}` : "/нед."}</span>
         )}</Button>
     ));
   }
@@ -79,7 +71,7 @@ export function BikeCalculator() {
             }}>{option === "rent" ? "Аренда" : "Выкуп"}</Button>
           ))}
         </div>
-        <div role="group" aria-label="Модель" className="grid gap-2 min-[400px]:grid-cols-3">
+        <div role="group" aria-label="Модель" className="grid gap-2 min-[400px]:grid-cols-2">
           {models.map((model) => (
             <Button variant="flat" key={model.slug} className={choice} aria-pressed={bike.slug === model.slug} onClick={() => {
               setSlug(model.slug);
@@ -88,28 +80,19 @@ export function BikeCalculator() {
           ))}
         </div>
         <div role="group" aria-label="Аккумулятор" className="grid gap-2 sm:auto-cols-fr sm:grid-flow-col">{batteryOptions()}</div>
-        {mode === "rent" && periods.length > 1 && (
-          <div role="group" aria-label="Срок аренды" className="grid grid-cols-3 gap-2">
-            {periods.map((option) => (
-              <Button variant="flat" key={option.id} className={choice} aria-pressed={period === option.id}
-                onClick={() => setPeriod(option.id)}>{option.label}</Button>
-            ))}
-          </div>
-        )}
         <div className="grid items-center gap-4 sm:max-lg:grid-cols-2 xl:grid-cols-2">
           <div aria-live="polite">
-            {mode === "buyout" && <p className="mb-2 text-sm font-bold">Общая цена выкупа</p>}
             <strong className="nums block text-[clamp(2.75rem,4.3vw,4rem)] leading-none font-black tracking-tight text-amber">
-              {total == null ? "Уточнить цену" : formatPrice(total)}
+              {price == null ? "Уточнить цену" : formatPrice(price)}
             </strong>
-            {price != null && <span className="mt-2 block text-base font-semibold">{term}</span>}
+            {price != null && <span className="mt-2 block text-xl font-bold text-amber">{term}</span>}
           </div>
           <Button variant="flat" size="lg" className="calc-book min-h-22 w-full rounded-2xl px-4 text-lg font-extrabold sm:min-h-27"
             onClick={() => dialog.current?.showModal()}>Забронировать <span aria-hidden="true">→</span></Button>
         </div>
       </div>
       <BookingDialog dialogRef={dialog} bike={bike} photo={photo} mode={mode}
-        batteryLabel={selected?.batteryLabel ?? ""} total={total} term={term} />
+        batteryLabel={selected?.batteryLabel ?? ""} weekly={price} term={term} />
     </div>
   );
 }

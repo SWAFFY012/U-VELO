@@ -54,8 +54,8 @@ function packages(ah: 45 | 55, prices: [number, number]) {
 
 const weeklyRent = [...packages(45, [4900, 6300]), ...packages(55, [5600, 7000])];
 
-function tariffs(ah: 45 | 55, buy: [number, number], rent?: typeof weeklyRent) {
-  const [base, ...additionalBuyouts] = packages(ah, buy);
+function tariffs(buy: typeof weeklyRent, rent?: typeof weeklyRent) {
+  const [base, ...additionalBuyouts] = buy;
   return {
     rent: {
       offered: !!rent, week: rent?.[0].week ?? null, deposit: null,
@@ -66,8 +66,8 @@ function tariffs(ah: 45 | 55, buy: [number, number], rent?: typeof weeklyRent) {
   };
 }
 
-const pro = tariffs(55, [7000, 9800], weeklyRent);
-const buyoutOnly = tariffs(55, [7350, 10150]);
+const u2Tariffs = tariffs([...packages(45, [6300, 7700]), ...packages(55, [7000, 9800])], weeklyRent);
+const buyoutOnly = tariffs(packages(55, [7350, 10150]));
 
 export const bikes: Bike[] = [
   {
@@ -82,7 +82,7 @@ export const bikes: Bike[] = [
     batteryNote: "1 или 2 АКБ · 60 В / 45 или 55 А·ч",
     specs: { rangeKm: 80, batteryAh: null, voltage: 60, maxSpeedKmh: 60, motorW: null, loadKg: null },
     specNote: "Модель 2026 года. В описаниях указано до 80 км с одной АКБ и до 160 км с двумя АКБ 60 В / 45 А·ч.",
-    ...tariffs(45, [6300, 7700], weeklyRent),
+    ...u2Tariffs,
     photos: [
       photo("r5-01", "Wenbox U2, вид спереди", "Wenbox U2"),
       photo("r5-02", "Wenbox U2, вид сбоку"),
@@ -105,8 +105,8 @@ export const bikes: Bike[] = [
     color: "Зелёный с оранжевым",
     batteryNote: "1 или 2 АКБ · 60 В / 45 или 55 А·ч",
     specs: { rangeKm: 80, batteryAh: null, voltage: 60, maxSpeedKmh: 60, motorW: null, loadKg: null },
-    ...pro,
-    buyout: { ...pro.buyout, motorW: 1500 },
+    ...u2Tariffs,
+    buyout: { ...u2Tariffs.buyout, motorW: 1500 },
     photos: [
       photo("u2pro-01", "Wenbox U2 Pro, вид спереди", "Wenbox U2 Pro"),
       photo("u2pro-02", "Wenbox U2 Pro на дорожке, вид спереди"),

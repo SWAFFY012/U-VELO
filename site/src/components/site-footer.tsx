@@ -6,7 +6,7 @@ import { Logo } from "./ui/logo";
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-graphite-700 bg-graphite-950">
-      <Container className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.1fr_.8fr_1fr_1.3fr] lg:py-16">
+      <Container className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.1fr_.8fr_1fr_1.3fr] lg:py-16 xl:grid-cols-[1.1fr_.8fr_1fr_1.3fr_auto] xl:gap-x-8">
         <div className="flex flex-col gap-5">
           <Link href="/" aria-label={`${site.name} — на главную`} className="self-start">
             <Logo className="w-48" />
@@ -71,6 +71,15 @@ export function SiteFooter() {
           </ul>
           <p className="text-sm text-silver">{site.hours}</p>
         </div>
+        <a
+          href="https://alyy-web.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="min-h-11 justify-self-start self-start font-bold text-chalk underline decoration-graphite-600 underline-offset-4 transition-colors hover:text-amber sm:col-span-2 lg:col-start-4 lg:col-span-1 xl:col-start-5"
+        >
+          Разработчик сайта
+          <span className="sr-only">, откроется в новой вкладке</span>
+        </a>
       </Container>
 
       <div className="border-t border-graphite-800">

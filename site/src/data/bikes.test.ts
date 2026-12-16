@@ -7,8 +7,8 @@ test("аренда только U2 и U2 Pro, выкуп всех моделей
   assert.equal(minRentWeek, 4900);
   assert.equal(buyoutBikes.length, 4);
   for (const [slug, ah, rent, buy] of [
-    ["wenbox-u2", 45, [4900, 6300], [6300, 7700]],
-    ["wenbox-u2-pro", 55, [5600, 7000], [7000, 9800]],
+    ["wenbox-u2", 45, [4900, 6300, 5600, 7000], [6300, 7700]],
+    ["wenbox-u2-pro", 55, [4900, 6300, 5600, 7000], [7000, 9800]],
     ["strong-gs350", 55, [], [7350, 10150]],
     ["wenbox-u7", 55, [], [7350, 10150]],
   ] as const) {
@@ -19,7 +19,7 @@ test("аренда только U2 и U2 Pro, выкуп всех моделей
     for (const mode of ["rent", "buyout"] as const) {
       const prices = mode === "rent" ? rent : buy;
       assert.deepEqual(bikePackages(bike, mode).map(p => [p.week, p.batteryLabel]),
-        prices.map((price, i) => [price, `${i + 1} АКБ · 60 В / ${ah} А·ч`]));
+        prices.map((price, i) => [price, `${i % 2 + 1} АКБ · 60 В / ${mode === "rent" ? (i < 2 ? 45 : 55) : ah} А·ч`]));
     }
   }
 });

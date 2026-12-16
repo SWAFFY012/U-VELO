@@ -79,7 +79,7 @@ export function BikeCalculator() {
             }}>{model.name}</Button>
           ))}
         </div>
-        <div role="group" aria-label="Аккумулятор" className="grid gap-2 sm:auto-cols-fr sm:grid-flow-col">{batteryOptions()}</div>
+        <div role="group" aria-label="Аккумулятор" className="grid gap-2 sm:grid-cols-2">{batteryOptions()}</div>
         <div className="grid items-center gap-4 sm:max-lg:grid-cols-2 xl:grid-cols-2">
           <div aria-live="polite">
             <strong className="nums block text-[clamp(2.75rem,4.3vw,4rem)] leading-none font-black tracking-tight text-amber">

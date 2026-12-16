@@ -124,8 +124,8 @@ export function Earnings() {
               </div>
             </div>
             <fieldset key={bike.slug} className="min-w-0 motion-safe:animate-[catalog-in_.24s_ease-out]">
-              <legend className="mb-2 font-bold">Количество аккумуляторов</legend>
-              <div className="grid gap-2 sm:auto-cols-fr sm:grid-flow-col">
+              <legend className="mb-2 font-bold">Количество и ёмкость аккумуляторов</legend>
+              <div className="grid gap-2 sm:grid-cols-2">
                 {packages.map(({ batteryLabel, week }, index) => <Button key={batteryLabel} variant="flat" aria-pressed={packageIndex === index} onClick={() => setPackageIndex(index)}
                   className="calc-choice min-h-14 flex-col !gap-0.5 whitespace-normal px-2 py-2 text-center text-sm font-bold">
                   {batteryLabel}{week != null && <small>{formatPrice(week)} / нед.</small>}

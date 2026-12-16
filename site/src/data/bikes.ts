@@ -46,21 +46,27 @@ const photo = (file: string, alt: string, caption?: string): BikePhoto => ({
   caption,
 });
 
-function tariffs(ah: 45 | 55, buy: [number, number], rent?: [number, number]) {
-  const pack = (count: number, week: number) => ({
-    week, batteryLabel: `${count} АКБ · 60 В / ${ah} А·ч`,
-  });
+function packages(ah: 45 | 55, prices: [number, number]) {
+  return prices.map((week, i) => ({
+    week, batteryLabel: `${i + 1} АКБ · 60 В / ${ah} А·ч`,
+  }));
+}
+
+const weeklyRent = [...packages(45, [4900, 6300]), ...packages(55, [5600, 7000])];
+
+function tariffs(ah: 45 | 55, buy: [number, number], rent?: typeof weeklyRent) {
+  const [base, ...additionalBuyouts] = packages(ah, buy);
   return {
     rent: {
-      offered: !!rent, week: rent?.[0] ?? null, deposit: null,
-      weeklyPackages: rent && [pack(1, rent[0]), pack(2, rent[1])],
+      offered: !!rent, week: rent?.[0].week ?? null, deposit: null,
+      weeklyPackages: rent,
     },
-    buyout: { ...pack(1, buy[0]), weeks: 26, batteryIncluded: true, requirements: [] as string[] },
-    additionalBuyouts: [pack(2, buy[1])],
+    buyout: { ...base, weeks: 26, batteryIncluded: true, requirements: [] as string[] },
+    additionalBuyouts,
   };
 }
 
-const pro = tariffs(55, [7000, 9800], [5600, 7000]);
+const pro = tariffs(55, [7000, 9800], weeklyRent);
 const buyoutOnly = tariffs(55, [7350, 10150]);
 
 export const bikes: Bike[] = [
@@ -73,9 +79,10 @@ export const bikes: Bike[] = [
     advantages: ["Багажник для сумки с заказами", "Светодиодная фара для вечерних смен", "Дисковые тормоза"],
     summary: "Рабочая лошадка для доставки: багажник, дисковые тормоза, яркая фара.",
     color: "Чёрный с оранжевым",
-    specs: { rangeKm: 80, batteryAh: 45, voltage: 60, maxSpeedKmh: 60, motorW: null, loadKg: null },
+    batteryNote: "1 или 2 АКБ · 60 В / 45 или 55 А·ч",
+    specs: { rangeKm: 80, batteryAh: null, voltage: 60, maxSpeedKmh: 60, motorW: null, loadKg: null },
     specNote: "Модель 2026 года. В описаниях указано до 80 км с одной АКБ и до 160 км с двумя АКБ 60 В / 45 А·ч.",
-    ...tariffs(45, [6300, 7700], [4900, 6300]),
+    ...tariffs(45, [6300, 7700], weeklyRent),
     photos: [
       photo("r5-01", "Wenbox U2, вид спереди", "Wenbox U2"),
       photo("r5-02", "Wenbox U2, вид сбоку"),
@@ -96,7 +103,8 @@ export const bikes: Bike[] = [
     advantages: ["Широкое сиденье со спинкой", "Задняя амортизация на неровной дороге", "Дополнительный багажник"],
     summary: "Широкое сиденье со спинкой и мягкая подвеска: удобно весь день в седле.",
     color: "Зелёный с оранжевым",
-    specs: { rangeKm: 80, batteryAh: 55, voltage: 60, maxSpeedKmh: 60, motorW: null, loadKg: null },
+    batteryNote: "1 или 2 АКБ · 60 В / 45 или 55 А·ч",
+    specs: { rangeKm: 80, batteryAh: null, voltage: 60, maxSpeedKmh: 60, motorW: null, loadKg: null },
     ...pro,
     buyout: { ...pro.buyout, motorW: 1500 },
     photos: [

@@ -71,15 +71,18 @@ export function SiteFooter() {
           </ul>
           <p className="text-sm text-silver">{site.hours}</p>
         </div>
-        <a
-          href="https://alyy-web.vercel.app/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="min-h-11 justify-self-start self-start font-bold text-chalk underline decoration-graphite-600 underline-offset-4 transition-colors hover:text-amber sm:col-span-2 lg:col-start-4 lg:col-span-1 xl:col-start-5"
-        >
-          Разработчик сайта
-          <span className="sr-only">, откроется в новой вкладке</span>
-        </a>
+        <div className="sm:col-span-2 lg:col-span-1 lg:col-start-4 xl:col-start-5">
+          <h2 className="mb-4 font-bold text-chalk">Разработчик сайта</h2>
+          <a
+            href="https://alyy-web.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center text-silver underline underline-offset-4 transition-colors hover:text-amber"
+          >
+            alyy-web.vercel.app
+            <span className="sr-only">, откроется в новой вкладке</span>
+          </a>
+        </div>
       </Container>
 
       <div className="border-t border-graphite-800">

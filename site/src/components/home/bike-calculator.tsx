@@ -108,8 +108,8 @@ export function BikeCalculator() {
         )}
         <div role="group" aria-label="Аккумулятор" className="grid gap-2 sm:grid-cols-2">{batteryOptions()}</div>
         {mode === "rent" && rentPkg && (
-          <p className="text-xs font-medium text-amber/90 sm:text-sm">
-            После 1-й недели можно оплачивать по дням: {formatPrice(rentPkg.day)}/день
+          <p className="text-sm font-semibold text-amber sm:text-base">
+            После 1-й недели можно оплачивать по дням — от 750 ₽/день ({rentPkg.batteryLabel}: {formatPrice(rentPkg.day)}/день)
           </p>
         )}
         <div className="grid items-center gap-4 sm:max-lg:grid-cols-2 xl:grid-cols-2">

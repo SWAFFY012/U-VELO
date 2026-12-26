@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-graphite-950: #121110;
-  --color-graphite-900: #1a1a1a;
-  --color-graphite-800: #232221;
-  --color-graphite-700: #2e2c2a;
-  --color-graphite-600: #3d3a37;
+  --color-graphite-950: #1e1c1a;
+  --color-graphite-900: #262422;
+  --color-graphite-800: #312e2c;
+  --color-graphite-700: #3e3b38;
+  --color-graphite-600: #4f4b47;
   --color-chalk: #f2efea;
-  --color-silver: #c0c0c0;
-  --color-ash: #c1b8b0;
+  --color-silver: #c8c5c1;
+  --color-ash: #cbc2ba;
   --color-copper: #ff8a2e;
   --color-copper-deep: #e06f17;
   --color-amber: #ffb458;
@@ -24,14 +24,14 @@
 
 @layer base {
   html {
-    background: #292220;
+    background: #382f2c;
     color-scheme: dark;
     scroll-padding-top: 5.5rem;
   }
 
   body {
-    background: radial-gradient(ellipse at 85% 10%, #68402f 0%, transparent 60%) 0 0 / 100% 85rem no-repeat,
-      radial-gradient(ellipse at 0% 78%, #59362c 0%, transparent 46%), #292220;
+    background: radial-gradient(ellipse at 85% 10%, #7c4f3b 0%, transparent 60%) 0 0 / 100% 85rem no-repeat,
+      radial-gradient(ellipse at 0% 78%, #6d4438 0%, transparent 46%), #382f2c;
     color: var(--color-chalk);
     font-family: var(--font-sans);
     font-size: 1.0625rem;

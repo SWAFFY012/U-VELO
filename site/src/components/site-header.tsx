@@ -12,6 +12,7 @@ import { LedLine } from "./ui/led-line";
 import { Logo } from "./ui/logo";
 import { CatalogMenu } from "./catalog-menu";
 import { scrollToTop } from "./smooth-scroll";
+import { ContactButton } from "./services/contact-button";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -116,9 +117,7 @@ export function SiteHeader() {
             <Phone aria-hidden="true" strokeWidth={1.75} className="size-4 text-copper" />
             {site.phone}
           </a>
-          <ButtonLink href="/kontakty" className="hidden sm:inline-flex">
-            Связаться с нами
-          </ButtonLink>
+          <ContactButton size="md" className="hidden sm:inline-flex" />
           <button
             type="button"
             aria-expanded={open}
@@ -160,9 +159,7 @@ export function SiteHeader() {
               ))}
             </ul>
             <div className="mt-8 flex flex-col gap-3">
-              <ButtonLink href="/kontakty" size="lg" onClick={close}>
-                Связаться с нами
-              </ButtonLink>
+              <ContactButton />
               <ButtonLink href={site.phoneHref} variant="secondary" size="lg" className="nums">
                 <Phone aria-hidden="true" strokeWidth={1.75} className="size-4" />
                 {site.phone}

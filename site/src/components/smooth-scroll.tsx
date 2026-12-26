@@ -1,10 +1,13 @@
 "use client";
 
 import Lenis from "lenis";
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /** Плавная инерционная прокрутка всего сайта (Lenis). Отключается при «уменьшить движение». */
 export function SmoothScroll() {
+  const pathname = usePathname();
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({
@@ -26,6 +29,14 @@ export function SmoothScroll() {
       delete (window as Window & { __lenis?: Lenis }).__lenis;
     };
   }, []);
+
+  useEffect(() => {
+    if (window.location.hash) return;
+    const lenis = (window as Window & { __lenis?: Lenis }).__lenis;
+    if (lenis) lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname]);
+
   return null;
 }
 

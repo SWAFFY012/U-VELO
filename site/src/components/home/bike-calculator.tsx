@@ -25,8 +25,14 @@ export function BikeCalculator() {
   const price = mode === "rent" && rentPkg ? rentPkg[period] : selected?.week;
   const photo = bike.photos.find((item) => item.alt.includes("вид сбоку")) ?? bike.photos[0];
 
-  function resetOptions() {
-    setPackageIndex(0);
+  function selectModel(nextSlug: string, nextMode = mode) {
+    const nextModels = nextMode === "rent" ? rentBikes : buyoutBikes;
+    const nextBike = nextModels.find((m) => m.slug === nextSlug) ?? nextModels[0];
+    const nextPackages = bikePackages(nextBike, nextMode);
+    const currentLabel = selected?.batteryLabel;
+    const matchingIndex = currentLabel ? nextPackages.findIndex((p) => p.batteryLabel === currentLabel) : -1;
+    setSlug(nextSlug);
+    setPackageIndex(matchingIndex >= 0 ? matchingIndex : 0);
   }
 
   const term = mode === "buyout" && buyout
@@ -40,7 +46,7 @@ export function BikeCalculator() {
       if (!model) return;
       setMode(model.rent.offered ? "rent" : "buyout");
       setSlug(model.slug);
-      resetOptions();
+      setPackageIndex(0);
       requestAnimationFrame(() => document.getElementById("price-calculator")?.scrollIntoView({
         behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
       }));
@@ -73,17 +79,16 @@ export function BikeCalculator() {
         <div role="group" aria-label="Услуга" className="calc-modes grid grid-cols-2 gap-1 rounded-2xl border border-amber/30 bg-graphite-950/30 p-1">
           {(["rent", "buyout"] as const).map((option) => (
             <Button variant="flat" key={option} className={choice} aria-pressed={mode === option} onClick={() => {
+              const nextSlug = (option === "rent" ? bike.rent.offered : bike.buyout) ? bike.slug : "";
               setMode(option);
-              if (!(option === "rent" ? bike.rent.offered : bike.buyout)) setSlug("");
-              resetOptions();
+              selectModel(nextSlug, option);
             }}>{option === "rent" ? "Аренда" : "Выкуп"}</Button>
           ))}
         </div>
         <div role="group" aria-label="Модель" className="grid gap-2 min-[400px]:grid-cols-2">
           {models.map((model) => (
             <Button variant="flat" key={model.slug} className={choice} aria-pressed={bike.slug === model.slug} onClick={() => {
-              setSlug(model.slug);
-              resetOptions();
+              selectModel(model.slug);
             }}>{model.name}</Button>
           ))}
         </div>

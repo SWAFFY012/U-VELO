@@ -17,13 +17,13 @@ export function ContactCard({ offer = false }: { offer?: boolean }) {
         <button type="button" aria-haspopup="dialog" className={buttonClass("secondary", "md", "promo-action justify-self-start")} onClick={open}>
           Узнать условия
         </button>
-      ) : <InteractiveHoverButton onClick={open}>Оставить заявку</InteractiveHoverButton>}
+      ) : <InteractiveHoverButton onClick={open}>Связаться</InteractiveHoverButton>}
       <dialog ref={dialog} aria-labelledby={heading} className="contact-card" onClick={(event) => {
         if (event.target === event.currentTarget) dialog.current?.close();
       }}>
         <div className="contact-card-content">
           <button type="button" className="contact-card-close" aria-label="Закрыть" onClick={() => dialog.current?.close()}><X size={20} /></button>
-          <h2 className="h3" id={heading}>{offer ? "Акция «Приведи друга»" : "Оставить заявку"}</h2>
+          <h2 className="h3" id={heading}>{offer ? "Акция «Приведи друга»" : "Связаться с нами"}</h2>
           <p>{offer ? "Свяжитесь с нами, чтобы узнать условия акции." : "Напишите или позвоните. Подберём модель и согласуем выдачу."}</p>
           <a className="font-bold" href={site.phoneHref}>{site.phone}</a>
           <div className="flex flex-wrap gap-2">

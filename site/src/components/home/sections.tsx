@@ -203,7 +203,7 @@ export function LeadBand() {
         <p className="lead">Поможем выбрать электровелосипед и ответим на вопросы об аренде, выкупе и ремонте.</p>
         <Reveal delay={0.07}>
           <ButtonLink href="/kontakty" size="lg">
-            Готов газовать <span aria-hidden="true">💨</span>
+            Связаться
           </ButtonLink>
         </Reveal>
       </Container>

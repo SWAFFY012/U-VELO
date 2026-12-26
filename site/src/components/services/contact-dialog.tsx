@@ -17,9 +17,19 @@ export function ContactDialog({ dialogRef, title, compact, children }: {
   const titleId = useId();
 
   return (
-    <dialog data-lenis-prevent ref={dialogRef} className={cn("fixed inset-0 m-auto max-h-[85dvh] rounded-3xl border border-copper/50 bg-[#432b1f] p-6 text-chalk backdrop:bg-black/75 backdrop:backdrop-blur-sm motion-safe:open:animate-[catalog-in_.24s_ease-out]", compact ? "w-[min(32rem,calc(100%-1.5rem))]" : "w-[min(62rem,calc(100%-1.5rem))]")} aria-labelledby={titleId}>
-      <form method="dialog" className="mb-3 text-right"><Button variant="secondary" type="submit">Закрыть</Button></form>
-      <h2 id={titleId} className="mb-4 text-lg font-bold">{title}</h2>
+    <dialog
+      data-lenis-prevent
+      ref={dialogRef}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}
+      className={cn("fixed inset-0 m-auto max-h-[85dvh] overflow-y-auto rounded-3xl border border-copper/50 bg-[#432b1f] p-6 pt-0 text-chalk backdrop:bg-black/75 backdrop:backdrop-blur-sm motion-safe:open:animate-[catalog-in_.24s_ease-out]", compact ? "w-[min(32rem,calc(100%-1.5rem))]" : "w-[min(62rem,calc(100%-1.5rem))]")}
+      aria-labelledby={titleId}
+    >
+      <div className="sticky top-0 z-10 -mx-6 mb-4 flex items-center justify-between gap-3 border-b border-copper/25 bg-[#432b1f] px-6 py-4">
+        <h2 id={titleId} className="text-lg font-bold">{title}</h2>
+        <form method="dialog"><Button variant="secondary" type="submit">Закрыть</Button></form>
+      </div>
       {children}
     </dialog>
   );

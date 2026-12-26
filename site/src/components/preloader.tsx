@@ -1,4 +1,4 @@
-export const PRELOADER_EXIT_S = 1.95;
+export const PRELOADER_EXIT_S = 0.45;
 
 // Run before the content paints so reloads and direct links start in the right place.
 export const preloaderStartupScript = `

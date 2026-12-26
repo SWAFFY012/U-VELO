@@ -12,6 +12,14 @@ export interface BikePhoto {
   description?: string;
 }
 
+export interface RentalPackage {
+  week: number;
+  day: number;
+  twoWeeks: number;
+  month: number;
+  batteryLabel: string;
+}
+
 export interface Bike {
   slug: "wenbox-u2" | "wenbox-u2-pro" | "strong-gs350" | "wenbox-u7";
   name: string;
@@ -32,7 +40,7 @@ export interface Bike {
   };
   batteryNote?: string;
   specNote?: string;
-  rent: { offered: boolean; week: number | null; deposit: number | null; weeklyPackages?: { week: number; batteryLabel: string }[] };
+  rent: { offered: boolean; week: number | null; deposit: number | null; weeklyPackages?: RentalPackage[] };
   buyout?: { week: number; weeks: number; batteryIncluded: boolean; batteryLabel?: string; rangeKm?: number; motorW?: number; requirements: string[]; noDeposit?: boolean };
   additionalBuyouts?: { week: number; batteryLabel: string; rangeKm?: number; noDeposit?: boolean; requirements?: string[] }[];
   photos: BikePhoto[];
@@ -52,9 +60,15 @@ function packages(ah: 45 | 55, prices: [number, number]) {
   }));
 }
 
-const weeklyRent = [...packages(45, [4900, 6300]), ...packages(55, [5600, 7000])];
+const weeklyRent: RentalPackage[] = [
+  { batteryLabel: "Без АКБ", day: 500, week: 3500, twoWeeks: 6300, month: 12000 },
+  { batteryLabel: "1 АКБ · 60 В / 45 А·ч", day: 750, week: 4900, twoWeeks: 9100, month: 18000 },
+  { batteryLabel: "1 АКБ · 60 В / 55 А·ч", day: 850, week: 5600, twoWeeks: 10500, month: 21000 },
+  { batteryLabel: "2 АКБ · 60 В / 45 А·ч", day: 950, week: 6300, twoWeeks: 11900, month: 24000 },
+  { batteryLabel: "2 АКБ · 60 В / 55 А·ч", day: 1050, week: 7000, twoWeeks: 13300, month: 27000 },
+];
 
-function tariffs(buy: typeof weeklyRent, rent?: typeof weeklyRent) {
+function tariffs(buy: { week: number; batteryLabel: string }[], rent?: RentalPackage[]) {
   const [base, ...additionalBuyouts] = buy;
   return {
     rent: {
@@ -159,7 +173,7 @@ export const bikes: Bike[] = [
     specNote: "До 110 км с аккумулятором 60 В / 55 А·ч по данным объявления.",
     specs: { rangeKm: null, batteryAh: null, voltage: null, maxSpeedKmh: 80, motorW: 2000, loadKg: null },
     ...buyoutOnly,
-    buyout: { ...buyoutOnly.buyout, rangeKm: 110, requirements: ["Паспорт РФ с регистрацией в Санкт-Петербурге", "Гражданство РФ"] },
+    buyout: { ...buyoutOnly.buyout, rangeKm: 110, requirements: ["Паспорт РФ с любой пропиской", "Гражданство РФ"] },
     photos: [
       photo("u7-06", "Wenbox U7, вид сбоку слева"),
       photo("u7-01", "Wenbox U7, вид спереди сбоку", "Wenbox U7"),

@@ -87,14 +87,24 @@ export function BikeRow({ bike, mode, eager }: { bike: Bike; mode: CatalogMode; 
         )}
 
         {mode === "buy" ? <BuyoutPrices bike={bike} /> : (
-          <ul className="divide-y divide-graphite-700 border-y border-graphite-700">
-            {rentPackages.map(({ batteryLabel, week }) => (
-              <li key={batteryLabel} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-                <span className="text-silver">{batteryLabel}</span>
-                {week != null && <strong className="nums whitespace-nowrap text-chalk">{formatPrice(week)} в неделю</strong>}
-              </li>
-            ))}
-          </ul>
+          <div className="grid gap-3">
+            <ul className="divide-y divide-graphite-700 border-y border-graphite-700">
+              {(bike.rent.weeklyPackages ?? rentPackages.map(p => ({ ...p, day: null, twoWeeks: null, month: null }))).map((item) => (
+                <li key={item.batteryLabel} className="grid gap-1.5 py-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <span className="font-semibold text-chalk">{item.batteryLabel}</span>
+                    {item.week != null && <strong className="nums whitespace-nowrap text-copper">{formatPrice(item.week)} / 7 дн.</strong>}
+                  </div>
+                  {item.day != null && (
+                    <p className="nums text-sm text-silver">
+                      14 дн.: {formatPrice(item.twoWeeks)} · 30 дн.: {formatPrice(item.month)} · далее {formatPrice(item.day)}/день
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p className="text-sm text-silver">Оплата с 1-й недели, после первой недели — можно по дням. Оформление 10 минут.</p>
+          </div>
         )}
 
         <div className="flex flex-col flex-wrap gap-3 sm:flex-row">

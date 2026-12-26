@@ -17,6 +17,10 @@ export default function HomePage() {
         </picture>
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#292220] via-transparent to-transparent" />
         <Container className="max-w-[1540px]">
+          <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-amber/50 bg-graphite-950/75 px-4 py-1.5 text-sm font-bold text-amber shadow-lg backdrop-blur-sm sm:mb-4 sm:text-base">
+            <span aria-hidden="true" className="size-2 rounded-full bg-copper" />
+            После 1-й недели — оплата по дням
+          </p>
           <h1 id="home-title" className="font-display text-[clamp(.95rem,6.05vw,5.5rem)] max-sm:text-[8.4vw] leading-[1.08] font-extrabold drop-shadow-[0_2px_12px_#21140e]">
             <span className="block sm:whitespace-nowrap">Аренда электровелосипедов</span>
             <MarkerHighlight highlight="для курьеров" className="mt-2" />

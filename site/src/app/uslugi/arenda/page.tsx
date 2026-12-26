@@ -6,7 +6,7 @@ import { formatPrice } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Аренда электровелосипедов",
-  description: `Wenbox U2 и U2 Pro с одной или двумя АКБ от ${formatPrice(minRentWeek)} за 7 дней. Санкт-Петербург, проспект Ветеранов, 202.`,
+  description: `Wenbox U2 и U2 Pro без АКБ или с 1–2 АКБ от ${formatPrice(minRentWeek)} за 7 дней. После первой недели — оплата по дням. Две точки в Санкт-Петербурге.`,
   alternates: { canonical: "/uslugi/arenda" },
 };
 

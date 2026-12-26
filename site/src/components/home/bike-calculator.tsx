@@ -12,6 +12,7 @@ const choice = "calc-choice flex-col !gap-0.5 min-h-14 w-full whitespace-normal 
 
 export function BikeCalculator() {
   const [mode, setMode] = useState<"rent" | "buyout">("rent");
+  const [period, setPeriod] = useState<"week" | "twoWeeks" | "month">("week");
   const [slug, setSlug] = useState("");
   const [packageIndex, setPackageIndex] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -20,14 +21,18 @@ export function BikeCalculator() {
   const buyout = bike.buyout;
   const packages = bikePackages(bike, mode);
   const selected = packages[packageIndex];
-  const price = selected?.week;
+  const rentPkg = mode === "rent" && bike.rent.weeklyPackages ? bike.rent.weeklyPackages[packageIndex] : undefined;
+  const price = mode === "rent" && rentPkg ? rentPkg[period] : selected?.week;
   const photo = bike.photos.find((item) => item.alt.includes("вид сбоку")) ?? bike.photos[0];
 
   function resetOptions() {
     setPackageIndex(0);
   }
 
-  const term = mode === "buyout" && buyout ? `× ${buyout.weeks} недель` : "за 7 дней";
+  const term = mode === "buyout" && buyout
+    ? `× ${buyout.weeks} недель`
+    : period === "twoWeeks" ? "за 14 дней" : period === "month" ? "за 30 дней" : "за 7 дней";
+  const periodSuffix = period === "twoWeeks" ? "/14 дн." : period === "month" ? "/30 дн." : "/нед.";
 
   useEffect(() => {
     function selectFromCatalog() {
@@ -49,12 +54,15 @@ export function BikeCalculator() {
   }, []);
 
   function batteryOptions() {
-    return packages.map((option, index) => (
-      <Button variant="flat" key={option.batteryLabel} className={choice} aria-pressed={packageIndex === index}
-        onClick={() => setPackageIndex(index)}><span>{option.batteryLabel}</span>{option.week != null && (
-          <span className="text-xs font-bold opacity-80">{formatPrice(option.week)}{mode === "buyout" ? ` ${term}` : "/нед."}</span>
-        )}</Button>
-    ));
+    return packages.map((option, index) => {
+      const optPrice = mode === "rent" && bike.rent.weeklyPackages ? bike.rent.weeklyPackages[index]?.[period] : option.week;
+      return (
+        <Button variant="flat" key={option.batteryLabel} className={choice} aria-pressed={packageIndex === index}
+          onClick={() => setPackageIndex(index)}><span>{option.batteryLabel}</span>{optPrice != null && (
+            <span className="text-xs font-bold opacity-80">{formatPrice(optPrice)}{mode === "buyout" ? ` ${term}` : periodSuffix}</span>
+          )}</Button>
+      );
+    });
   }
 
   return (
@@ -79,7 +87,26 @@ export function BikeCalculator() {
             }}>{model.name}</Button>
           ))}
         </div>
+        {mode === "rent" && (
+          <div role="group" aria-label="Срок аренды" className="grid grid-cols-3 gap-2">
+            {([
+              ["week", "7 дней"],
+              ["twoWeeks", "14 дней"],
+              ["month", "30 дней"],
+            ] as const).map(([key, label]) => (
+              <Button variant="flat" key={key} className="calc-choice min-h-11 w-full px-2 py-2 text-xs font-extrabold sm:text-sm"
+                aria-pressed={period === key} onClick={() => setPeriod(key)}>
+                {label}
+              </Button>
+            ))}
+          </div>
+        )}
         <div role="group" aria-label="Аккумулятор" className="grid gap-2 sm:grid-cols-2">{batteryOptions()}</div>
+        {mode === "rent" && rentPkg && (
+          <p className="text-xs font-medium text-amber/90 sm:text-sm">
+            После 1-й недели можно оплачивать по дням: {formatPrice(rentPkg.day)}/день
+          </p>
+        )}
         <div className="grid items-center gap-4 sm:max-lg:grid-cols-2 xl:grid-cols-2">
           <div aria-live="polite">
             <strong className="nums block text-[clamp(2.75rem,4.3vw,4rem)] leading-none font-black tracking-tight text-amber">
